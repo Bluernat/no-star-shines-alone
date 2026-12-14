@@ -15,8 +15,8 @@ recorded on the branches of the original repository.
 | ID | Question | Observable | Main parameter range | Status | Output |
 |---|---|---|---|---|---|
 | EXP-R0 | λ₅₀ of SIS and SIRS | survival at T = 1000 | τ ∈ {2.5, 3.3}, η ∈ {1, 0.2, SIS}, n = 10⁴ | run, checked | `results/lambda50/` |
-| EXP-R1 | Does the largest hub explain survival? | fraction alive against t | τ ∈ {2.5, 3.3}, SIS and SIRS η = 1 at 1.5 λ₅₀ | first version in report; rerun on Kaggle in progress | `network_vs_star.png` |
-| EXP-R2 | Where does the infection sit? | ρ(d), S(x), G | τ ∈ {2.5, 3.3}, SIS, SIRS η = 1, 0.2, at λ₅₀ and 1.5 λ₅₀ | first version in report; rerun on Kaggle in progress | `Localisation1.png`, `Localisation2.png` |
+| EXP-R1 | Does the largest hub explain survival? | fraction alive against t | τ ∈ {2.5, 3.3}, SIS and SIRS η = 1 at 1.5 λ₅₀ | first version in report (final) | `network_vs_star.png` |
+| EXP-R2 | Where does the infection sit? | ρ(d), S(x), G | τ ∈ {2.5, 3.3}, SIS, SIRS η = 1, 0.2, at λ₅₀ and 1.5 λ₅₀ | first version in report (final) | `Localisation1.png`, `Localisation2.png` |
 | EXP-R3 | Hubs vs random vertices removed | survival at T = 100 | SIRS η = 1, τ = 2.5, n ∈ {2500, 10⁴, 4·10⁴}, q 0.04–10% | run | `fig_removal_sirs.png` |
 | EXP-R4a | Extinction time against n with penalty | median and quartiles of τ_ext | SIS and SIRS, μ 0.35–0.65, λ 0.3–4, n 100–51 200 | run | `fig_penalised_times_*.png` |
 | EXP-R4b | Share of infected time with penalty | S(x) | SIS and SIRS, μ 0–2, λ = 1.5 λ₅₀(μ), n = 10⁴ | run | `fig_infection_share.png` |
@@ -52,7 +52,8 @@ recorded on the branches of the original repository.
 - **Design:** network started at its largest hub vs isolated star with K = d_max, 100 runs
   per graph and arm, T = 1000, each process at 1.5 λ₅₀. Seeds
   `[1, arm, round(100 τ), round(10 η), g, r]`.
-- **Status:** the report still shows the first version (one λ per τ: 0.271 and 0.647).
+- **Status:** the report shows the first version (one λ per τ: 0.271 and 0.647); on
+  2026-12-14 the group decided to keep it. The design above was not used in the report.
   A partial local run of the new design (τ = 2.5) gave: SIRS network alive 97–100%,
   star 0–1%; SIS both 96–100%.
 
@@ -80,8 +81,8 @@ recorded on the branches of the original repository.
 - **Code:** `code/kaggle_extinction_times.ipynb`, figure `code/fig_penalised_extinction_times.py`.
 - **Design (as in the report):** all vertices infected, a new graph per run, 200 runs per
   point, cap T = 3·10⁴. The notebook in this repository holds the settings of a later
-  rerun (T = 3000, μ from 0.05 to 0.8); the CSV files behind the report's figure are
-  not in this repository.
+  rerun (T = 3000, μ from 0.05 to 0.8). The data behind the report's figure are
+  `results/figure_5/SIS.csv` and `results/figure_5/SIRS.csv`.
 - **Result:** SIS changes between μ = 0.4 and 0.5 at λ = 0.9, as Thm 2.3 of SRC-005
   predicts; SIRS similar, needs larger n; at λ = 1.5 and 3 the change moves above 1/2.
 - **Claims not supported:** exponential vs fast polynomial growth cannot be separated at

@@ -84,9 +84,8 @@ and write the reflection at the end itself.
 
 ## Remaining limitations
 
-- Experiments 1 and 2 are being rerun with the final design; until then the report
-  shows their first version.
-- The raw data of Experiments 3 and 4 is not in this repository (see `README.md`).
+- The report shows the first version of Experiments 1 and 2; the scripts in this
+  repository hold a later design that was not used.
 - SRC-008 and SRC-009 have not yet been confirmed by a group member.
 
 ## Group reflection

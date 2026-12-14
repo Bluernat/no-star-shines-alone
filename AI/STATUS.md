@@ -11,14 +11,15 @@
   citations checked against the papers.
 - Simulators checked against exact small cases (`code/check_simulator.py`).
 - λ₅₀ calibration (`results/lambda50/`).
-- Experiments 3, 4a, 4b in the report.
+- Experiments 3, 4a, 4b in the report. Figures 4–6 redrawn with larger text on 2026-12-14
+  from `results/figure_4/`, `results/figure_5/` and a local rerun of
+  `code/infection_share.ipynb` (`results/figure_6/`).
+- Experiments 1 and 2: the group keeps the first version in the report (decision of
+  2026-12-14).
 
 ## In progress
 
-- Kaggle rerun of Experiments 1 and 2 with the final design
-  (`code/kaggle_exp1_star_vs_network.py`, `code/kaggle_exp2_where_infection_sits.py`).
-  When it finishes: replace Figures 2–3, the numbers in Sections 6.1–6.2, Table 3 rows
-  1–2, and the sentences of the discussion that quote them.
+- None.
 
 ## Blockers or open questions
 
@@ -32,9 +33,9 @@
 
 ## Next three actions
 
-1. Put the Kaggle results of Experiments 1 and 2 into the report.
-2. A group member confirms SRC-008 and SRC-009.
-3. The group writes the reflection in `AI/AI_USE_SUMMARY.md` and checks its wording.
+1. A group member confirms SRC-008 and SRC-009.
+2. The group writes the reflection in `AI/AI_USE_SUMMARY.md` and checks its wording.
+3. Push this repository to GitHub so that the link in the report works.
 
 ## Files to open first
 

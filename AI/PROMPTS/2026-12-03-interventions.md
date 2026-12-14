@@ -679,3 +679,23 @@ The report does contain proofs of Lemma 4.2 (first-moment bound) and Lemma 5.2 (
 - **Found while doing this:** `kaggle_extinction_times.ipynb` now holds the settings of a
   later rerun (T = 3000, μ 0.05–0.8), not those of the report's Figure 5 (T = 3·10⁴); the
   CSV files behind that figure are no longer in `results/`. Stated in the README.
+
+## 2026-12-14 (cont.) — Figures 4–6 redrawn with larger text
+
+- **Student prompt (Bernat, paraphrased):** redraw Figures 4, 5 and 6 with larger titles,
+  labels and legends from the data Bernat added (`results/figure_4/`, `results/figure_5/`);
+  rerun Figure 6 locally. Experiments 1 and 2 stay in their first version.
+- **AI contribution:**
+  - Font sizes in the figure code of `kaggle_removal_sirs.ipynb` (title split over two
+    lines), `fig_penalised_extinction_times.py` (now reads `results/figure_5/`) and
+    `infection_share.ipynb` (legend moved to the right of the SIRS panel, which it
+    covered at the larger size; x-axis label on two lines).
+  - Bug fix in `kaggle_removal_sirs.ipynb`: when resuming from a CSV, λ was read from
+    column 4 (`run`) instead of column 5 (`lam`). It affected only the plot title here,
+    since every row of the data has λ = 0.394414.
+  - Local rerun of `infection_share.ipynb` (unchanged code, fixed seeds), with the curves
+    saved to `results/figure_6/infection_share_curves.csv`.
+  - README, `AI/STATUS.md`, `AI/EXPERIMENTS.md`, `AI/AI_USE_SUMMARY.md` of the new
+    repository updated (data now included; Experiments 1–2 first version final).
+- **Checks:** Figures 4 and 5 compared by eye with the previous PNGs (same points); the
+  Figure 6 rerun reproduces the λ and top-10% values printed in the notebook's saved output.

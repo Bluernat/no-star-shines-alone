@@ -72,11 +72,19 @@ Each part of Section 6 of the report and the code behind it:
 | λ₅₀ of SIS and SIRS (η = 1, 0.2), τ = 2.5 and 3.3 | `code/lambda50_calibration.py` | `results/lambda50/` |
 | Experiment 1, star vs network (Fig. 2) | `code/exp1_star_vs_network.py`, Kaggle copy `code/kaggle_exp1_star_vs_network.py` | `results/exp1/`, `network_vs_star.png` |
 | Experiment 2, where the infection sits (Fig. 3) | `code/exp2_where_infection_sits.py`, Kaggle copy `code/kaggle_exp2_where_infection_sits.py` | `results/exp2/`, `Localisation1.png`, `Localisation2.png` |
-| Experiment 3, removing hubs vs random vertices (Fig. 4) | `code/kaggle_removal_sirs.ipynb` | `removal_sirs_raw.csv`, `fig_removal_sirs.png` |
-| Experiment 4a, extinction time against n with penalty (Fig. 5) | `code/kaggle_extinction_times.ipynb` (data), `code/fig_penalised_extinction_times.py` (figure) | CSV per process, `fig_penalised_times_SIS.png`, `fig_penalised_times_SIRS.png` |
-| Experiment 4b, share of infected time with penalty (Fig. 6) | `code/infection_share.ipynb` | `fig_infection_share.png` |
+| Experiment 3, removing hubs vs random vertices (Fig. 4) | `code/kaggle_removal_sirs.ipynb` | `results/figure_4/figure_4.csv`, `fig_removal_sirs.png` |
+| Experiment 4a, extinction time against n with penalty (Fig. 5) | `code/kaggle_extinction_times.ipynb` (data), `code/fig_penalised_extinction_times.py` (figure) | `results/figure_5/SIS.csv`, `results/figure_5/SIRS.csv`, `fig_penalised_times_SIS.png`, `fig_penalised_times_SIRS.png` |
+| Experiment 4b, share of infected time with penalty (Fig. 6) | `code/infection_share.ipynb` | `results/figure_6/infection_share_curves.csv`, `fig_infection_share.png` |
 
-The figures used in the report are in `report/figures/`.
+The figures used in the report are in `report/figures/`. To redraw them from the data:
+
+- Figure 4: copy `results/figure_4/figure_4.csv` to `code/removal_sirs_raw.csv` and run
+  `code/kaggle_removal_sirs.ipynb`. It finds every point already done and only draws the figure.
+- Figure 5: `python code/fig_penalised_extinction_times.py`.
+- Figure 6: run `code/infection_share.ipynb` from `code/` (about an hour on 4 cores). The seeds
+  are fixed, and a rerun gives the same numbers. The notebook does not save the curves;
+  `results/figure_6/infection_share_curves.csv` holds them (every fifth point of the grid),
+  written by a short script around the notebook code when it was rerun on 2026-12-14.
 
 ## Conventions
 
@@ -92,16 +100,13 @@ The figures used in the report are in `report/figures/`.
 
 ## What is not in this repository
 
-- The large raw CSV files of Experiments 3 and 4. The notebooks regenerate them (and
-  resume from a partial file if one is added as Kaggle input).
-- Experiments 1 and 2 are being rerun with the design of the current scripts (every
-  process at its own 1.5 λ₅₀, plus λ₅₀ for Experiment 2). Until that finishes, the
-  report's Figures 2 and 3 and Table 3 rows 1–2 are from the first version of these
-  experiments (fixed λ from the earlier parameter table), whose code is on the `Ian` and
-  `ian-part3b` branches of the original repository.
+- The report's Figures 2 and 3 and Table 3 rows 1–2 are from the first version of
+  Experiments 1 and 2 (fixed λ from the earlier parameter table). That code is on the
+  `Ian` and `ian-part3b` branches of the original repository. The scripts here hold a
+  later design (every process at its own 1.5 λ₅₀) that was not used in the report.
 - `code/kaggle_extinction_times.ipynb` holds the settings of a later rerun (T = 3000, a
-  finer μ grid). Figure 5 and Table 3 of the report come from the earlier configuration
-  (T = 3·10^4, μ ∈ {0.35, …, 0.65}, n up to 51 200).
+  finer μ grid). The data of Figure 5, `results/figure_5/`, come from the earlier
+  configuration (T = 3·10^4, μ ∈ {0.35, …, 0.65}, n up to 51 200).
 - Exploratory work that did not go into the report (star-graph experiments, other
   intervention studies, the first notebooks). It is in the original group repository,
   `github.com/davidelauro/SIRS-on-STARS`, together with the full Git history.
