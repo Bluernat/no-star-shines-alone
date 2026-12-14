@@ -1,49 +1,18 @@
-# Proof status — optional theory module
+# Claims in the report
 
-Use this file for a theory-heavy project. A hybrid project may use it together
-with one other optional module. If proof tracking is not substantial, do not
-use this file.
+Status: CITED (checked against the paper), PROVED (complete argument in the report,
+checked by us), HEURISTIC (informal only).
 
-Keep claims small enough that their status can be checked. A fluent
-AI-generated proof is not automatically a proved result.
-
-## Status words
-
-- `QUESTION`: not yet formulated as a precise claim
-- `CONJECTURE`: precise but unsupported
-- `HEURISTIC`: supported by informal reasoning only
-- `PARTIAL`: some cases or steps are proved
-- `CITED`: supported by a checked external result
-- `PROVED`: the group has checked a complete argument
-- `DISPROVED`: a counterexample or contradiction was found
-- `ABANDONED`: no longer part of the plan
-
-Record origin separately as `student`, `source`, `AI`, or `combined`.
-
-## Claim index
-
-| ID | Claim | Role in report | Mathematical status | Origin | Location |
-|---|---|---|---|---|---|
-| PRF-001 |  | main / lemma / background |  |  |  |
-
-## Entry template
-
-### PRF-___ — Short claim name
-
-- **Precise claim:**
-- **Role:** main result / lemma / cited input / explanatory result
-- **Assumptions and quantifiers:**
-- **Mathematical status:**
-- **Origin:** student / source / AI / combined
-- **Dependencies:** definitions, earlier claims, or checked sources
-- **Proof or citation location:**
-- **Checks performed:** boundary cases, counterexample search, line-by-line review, alternative argument
-- **Known gap or risk:**
-- **Last checked by and date:**
-- **Related attempt, source, prompt, commit, or pull request:**
-
----
-
-## Claims
-
-Add detailed entries here.
+| Claim | Report | Status | Origin |
+|---|---|---|---|
+| SIS on a star survives exp(cλ²K) | Thm 3.1 | CITED, Chatterjee–Durrett Lemma 1.1 | source |
+| SIRS on a star survives only polynomially in λ²K | Thm 3.2 | CITED, Lam–Nguyen–Yang Thm 1.3 | source |
+| Star heuristics, SIS and SIRS (rounds, (λ²K)^(−η) failure) | Sec. 3 | HEURISTIC | combined: Dada derived eq. (3); written with the AI, checked step by step by Bernat |
+| SIS on the configuration model survives exp(cn) for every λ > 0 | Sec. 4 | CITED, Mountford et al. Thm 1.4 (proof for τ > 3) | source |
+| SIRS survives exp(n^(1−δ)) for every λ, η > 0, τ > 2 | Thm 4.1 | CITED, He–Dhara–Mukherjee Thm 2.1 | source |
+| SIRS survives exp(Θ(n)) for τ ∈ (2,3) via an expanding core | Sec. 4 | CITED, Lam–Nguyen Thm 1.2, Lemmas 4.9–4.10 | source |
+| Bounded degrees and λD < 1 give extinction in O(log n) | Lemma 4.2 | PROVED (standard first-moment argument) | proof written with the AI |
+| Removing a fraction q of hubs gives a positive threshold | Sec. 4, after Lemma 4.2 | PROVED from Lemma 4.2 and the law of large numbers | combined |
+| Penalised SIS: extinction for μ ≥ 1/2, λ < 1 | Thm 5.1 | CITED, Bartha–Komjáthy–Valesin Thms 2.2–2.3 | source |
+| SIRS dies out no later than SIS (coupling) | Lemma 5.2 | PROVED (graphical construction) | proof written with the AI |
+| Penalised core lost at μ = (3 − τ)/2 | Sec. 5 | HEURISTIC | combined |
