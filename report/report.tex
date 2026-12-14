@@ -1,0 +1,1087 @@
+% Project report, WI4465 Advanced Topics in Probability, Project 1 (option 3(b)).
+% Figures are in report/figures/. Compile with pdflatex twice.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\graphicspath{{figures/}{../results/}}
+\newcommand{\repourl}{https://github.com/Bluernat/no-star-shines-alone}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\heurbox}{\tikz[baseline=-0.05em]\draw[densely dotted,line width=0.7pt]
+  (0,0) rectangle (0.75em,0.75em);}
+\newenvironment{heuristic}{\begin{proof}[Heuristic argument]%
+  \renewcommand{\qedsymbol}{\heurbox}}{\end{proof}}
+
+% let floats take a little more of a page, so text pages are not left half empty
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+% do not end pages early just because a section heading follows
+\makeatletter\@secpenalty=0\makeatother
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Text}{\tau_{\mathrm{ext}}}
+
+\title{No star shines alone}
+\author{Bernat Cots \quad Davide Lauro \quad Ian Fontana Rava\\[0.3em]
+\small Advanced Topics in Probability (WI4465), Project 1, TU Delft}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Heavy-tailed networks can sustain epidemics even when their largest hub alone cannot account for their persistence. We study this phenomenon for SIS and SIRS processes, with and without degree-dependent transmission penalties. Without immunity, a single hub can sustain infection exponentially long. Under SIRS, temporary immunity reduces the survival time of an isolated star to a polynomial in its degree, yet the full network can still sustain infection for exponentially or nearly exponentially long times. Existing theory explains this through collective structures, with an expanding core for degree exponents below three and hierarchical stars above three. We bring together these results and show that removing a fixed fraction of the highest-degree vertices ensures rapid extinction for sufficiently small infection rates. We also investigate the theoretical picture through simulations. Under SIRS, the network survives much longer than the star of its largest hub. Although hubs remain infected for much of the time, most infection is found elsewhere in the network, and targeted removal of hubs is far more effective than random removal. We also study degree-dependent transmission penalties. For SIS, theory establishes rapid extinction when the penalization term \(\mu \geq 1/2\) and \(\lambda < 1\), a result that extends to SIRS by comparison. The behaviour of penalised SIRS below this boundary remains an open problem, which our simulations begin to explore.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+Contact networks have a few individuals with far more contacts than the
+typical person. In a study done on a contact network of more than $200\,000$ people, built from
+the mobile-phone data of a whole city, most people had at most ten contacts,
+while a few had very many~\cite{hartnett2021}. This also happens in a long-term care facility, a small group of staff and patients has far more contacts than
+everyone else~\cite{leclerc2024}. We call these individuals \emph{hubs}. The usual
+view is that hubs keep epidemics alive, and that immunising them is the most
+efficient intervention~\cite{pastorsatorras2002}.
+
+For an infection without immunity (the SIS process), the role of a hub is
+well understood. A hub infects many of its neighbours, recovers, and is then
+reinfected by one of them before all of them have recovered. A hub with $K$ contacts repeats this cycle for a
+time of order $\exp(c\lambda^2K)$, where $\lambda$ is the infection
+rate~\cite[Lemma~1.1]{chatterjee2009}. On networks with power-law degrees the
+largest hub grows with the population, so SIS survives for a long time at every
+$\lambda>0$, that is, there is no epidemic threshold~\cite{chatterjee2009}.
+
+If recovered individuals are temporarily immune (the SIRS process), this
+mechanism no longer works. The hub is immune exactly when its neighbours could
+reinfect it, and a single hub keeps the infection alive only for a time
+polynomial in $K$~\cite{friedrich2024,lam2024star}. Nevertheless, on
+heavy-tailed random networks SIRS still survives for a time exponential, or
+nearly exponential, in the population size~\cite{lam2026,he2026}. The survival
+must therefore come from something other than a single hub.
+
+A second modification, closer to real contact patterns, is a \emph{degree
+penalty}. Here a person with many contacts spends less time with each of them,
+so that every edge of a hub transmits the infection at a lower
+rate~\cite{bartha2023}. For SIS, a penalty above a critical value makes the
+epidemic die out quickly when the infection rate is small~\cite{bartha2023}.
+For SIRS much less is known.
+
+In this report we study why a reinfecting epidemic survives on a
+heavy-tailed network although no single hub can sustain it, and whether this is
+still the case with a degree penalty. In Sections~\ref{sec:star}
+to~\ref{sec:penalised} we combine the known theory, which is summarised in
+Table~\ref{tab:overview}. Under SIRS the role of the single hub is taken over by
+a core of many vertices of large degree (Figure~\ref{fig:star-core}). Two simple
+facts that we use later follow from standard arguments, which we write out for
+our setting. Removing a positive fraction of the hubs creates an epidemic
+threshold (Lemma~\ref{lem:bounded}), and penalised SIRS dies out no later than
+penalised SIS (Lemma~\ref{lem:sirs-sis}). In
+Section~\ref{sec:results} we test this picture with four simulation experiments.
+Under SIRS the network survives much longer than the star of its largest hub.
+The hubs are infected almost all the time, but most of the infection is found
+elsewhere in the network. Removing a small fraction of the hubs stops the
+epidemic, while random removal does not. With the penalty, both processes go
+from long to short survival close to $\mu=1/2$. The model is defined in
+Section~\ref{sec:model}, and Section~\ref{sec:discussion} discusses the results.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llcl}
+\toprule
+process & one hub (star $S_K$) & is one hub enough? & network, $\tau\in(2,3)$\\
+\midrule
+SIS & $\exp(\Theta(\lambda^2K))$ & yes & $\exp(\Omega(n))$\\
+SIRS & polynomial in $K$ & no & $\exp(\Theta(n))$\\
+penalised SIS, $\mu<\frac12$ & $\exp(\Theta(\lambda^2K^{1-2\mu}))$ & yes & $\exp(\Theta(n))$\\
+penalised SIS, $\mu\ge\frac12$, $\lambda<1$ & polynomial in $K$ & no & polynomial in $n$\\
+penalised SIRS & polynomial in $K$ & no & partly open (Table~\ref{tab:penalised})\\
+\bottomrule
+\end{tabular}
+\caption{Survival time on one hub and on the network with $n$ vertices and
+power-law exponent $\tau\in(2,3)$, started with all vertices infected. One hub is
+called \emph{enough} if the star of the largest hub alone survives longer than
+any power of $n$, for every $\lambda$. This holds for SIS with $\mu<1/2$, but not
+for SIRS, where the network nevertheless survives exponentially long. Precise
+statements are given in Sections~\ref{sec:star}--\ref{sec:penalised}.}
+\label{tab:overview}
+\end{table}
+
+% =====================================================================
+\section{The model}\label{sec:model}
+
+We study a static random graph with power-law degrees, and on it the SIS or
+SIRS process, with or without a degree penalty on the infection rates.
+
+A \emph{graph} $G=(V,E)$ has a finite vertex set $V$, with $n=|V|$, and a set
+$E$ of unordered pairs of distinct vertices; we write $u\sim v$ if
+$\{u,v\}\in E$, and $d_v$ for the degree of $v$. A vertex is an individual, and
+an edge a contact along which the infection can pass. The graph does not change
+during the epidemic.
+
+\begin{definition}[SIS and SIRS]\label{def:sirs}
+Let $G=(V,E)$ be a graph and let $\lambda_{uv}>0$ for $u\sim v$ and $\eta>0$. In
+the \emph{SIRS process} every vertex is susceptible, infected or recovered, and,
+by independent exponential times,
+\begin{itemize}
+  \item an infected $u$ infects a susceptible neighbour $v$ at rate $\lambda_{uv}$ $(S\to I)$;
+  \item an infected vertex recovers at rate $1$ $(I\to R)$;
+  \item a recovered vertex becomes susceptible at rate $\eta$ $(R\to S)$.
+\end{itemize}
+In the \emph{SIS process} there is no recovered state: an infected vertex becomes
+susceptible at rate $1$. Without penalty $\lambda_{uv}=\lambda$ for every edge.
+The \emph{degree-penalised} processes use
+\[
+  \lambda_{uv}=\frac{\lambda}{(d_ud_v)^{\mu}},
+\]
+with \emph{penalty exponent} $\mu\ge0$; $\mu=0$ is the unpenalised case.
+\end{definition}
+
+The recovery rate $1$ fixes the unit of time, and $\eta$ is the
+\emph{immunity-loss rate}. The penalty models a fixed amount of contact time
+that a person divides among all their contacts~\cite{bartha2023}, so an edge
+between two people with many contacts is used less. A vertex of degree $d$
+whose neighbours have bounded degree infects at total rate of order
+$\lambda d^{1-\mu}$: for $\mu=0$ infectiousness is proportional to the number of
+contacts, and for $\mu=1$ it does not depend on it. Bartha, Komj\'athy and
+Valesin also study the penalty $\max\{d_u,d_v\}^{\mu}$; we use only the
+product, for which their main bound holds on every graph
+(Section~\ref{sec:penalised}).
+
+The \emph{extinction time} $\Text$ is the first time at which no vertex is
+infected. Following the literature, we say that the process survives
+\emph{exponentially long} on a sequence of graphs with $n$ vertices if
+$\Text\ge\exp(cn)$ with high probability for some $c>0$, and that it has
+\emph{no threshold} if it survives longer than any power of $n$ at every
+$\lambda>0$.
+
+\begin{definition}[The network]\label{def:network}
+Let $\tau>2$ and $n\in\mathbb{N}$. Draw degrees $d_1,\dots,d_n$ independently,
+$d_i=2+\lfloor U_i^{-1/(\tau-1)}\rfloor$ with $U_i$ uniform on $(0,1]$, so that
+\[
+  \Prob(d_i\ge m)=(m-2)^{-(\tau-1)}\qquad(m\ge3),
+\]
+and add one to a uniformly chosen $d_i$ if $\sum_id_i$ is odd. Give vertex $i$
+exactly $d_i$ half-edges and pair all half-edges uniformly at random: this is
+the \emph{configuration model} $\mathrm{CM}_n(d)$~\cite[Chapter~7]{vanderhofstad2017}.
+The \emph{network} is the graph obtained by deleting self-loops and merging
+multiple edges (the \emph{erased} configuration model).
+\end{definition}
+
+Because of the power law, hubs of every size appear, and the largest degree grows like
+$n^{1/(\tau-1)}$~\cite{hofstad2024}. The mean degree is finite for $\tau>2$ and
+the variance only for $\tau>3$, which is why $\tau=3$ is the dividing line in
+Section~\ref{sec:network}. The minimum degree $3$ is an assumption of the
+theorems we use, and makes the graph connected with high
+probability~\cite{luczak1992}. Apart from the degrees the pairing is uniform, so
+any effect we see comes from the degrees alone. The theorems are proved for the
+multigraph $\mathrm{CM}_n(d)$; we simulate the erased graph, which removes some
+edges between hubs (Section~\ref{sec:discussion}).
+
+% =====================================================================
+\section{A single hub}\label{sec:star}
+
+On a single hub, SIS survives for a time exponential in $\lambda^2K$, but SIRS
+only for a time polynomial in $\lambda^2K$. In this section we show that this
+difference is caused by a single exponential waiting time, namely the immune
+period of the hub.
+
+To isolate a hub we keep it and its $K$ neighbours and delete everything else.
+The \emph{star} $S_K$ has a \emph{root} $\rho$ joined to $K$ \emph{leaves}
+$v_1,\dots,v_K$, and no other edges.
+
+\begin{theorem}[{\cite[Lemma~1.1]{chatterjee2009}}]\label{thm:sis-star}
+Let $\Text$ be the extinction time of the SIS process with rate $\lambda$ on
+$S_K$, started with only the root infected. If $K\to\infty$ and
+$\lambda^2K\to\infty$, then $\Prob\big(\Text>\exp(\lambda^2K/10)\big)\to1$.
+\end{theorem}
+
+\begin{theorem}[{\cite[Theorem~1.3]{lam2024star}}]\label{thm:sirs-star}
+Let $\Text$ be the extinction time of the SIRS process with rates $\lambda$
+and $\eta$ on $S_K$, started with only the root infected. For every $\eta>0$
+there are constants $C_0,C_1,C_2,N>0$, depending only on $\eta$, such that for
+all $K\ge N$ and $\lambda\ge C_0K^{-1/2}$,
+\[
+  C_1\Big(\frac{(\lambda^2K)^{\eta}}{(1+\lambda)^{2\eta}}+\log K\Big)
+  \le\E[\Text]\le
+  C_2\Big(\frac{(\lambda^2K)^{\eta}}{(1+\lambda)^{2\eta}}+\log K\Big).
+\]
+\end{theorem}
+
+For fixed $\lambda$ the SIS star therefore survives for a time
+$\exp(\Theta(K))$, and the SIRS star only for a time of order $K^{\eta}$.
+Temporary immunity thus reduces the survival time from exponential to
+polynomial. An
+earlier upper bound of order $K^{\eta}\log K$, valid for every $\lambda$, is due
+to Friedrich et al.~\cite[Theorem~1.1]{friedrich2024}. Both orders follow from
+one argument in \emph{rounds}, which we give for $\lambda\le1$ and $K$ large.
+
+\begin{heuristic}
+A \emph{round} starts when the root is infected and ends when it is reinfected
+(success) or when the infection dies (failure). Since every leaf has the root as
+its only neighbour, the infection dies in the first round that fails, so the
+survival time is about the number of rounds.
+
+\emph{\textbf{SIS}.} (i) Suppose the root has just recovered and $L$ leaves are infected.
+Each of them reinfects the root before recovering with probability
+$\lambda/(1+\lambda)$, independently, so
+\begin{equation}\label{eq:one-round}
+  \Prob(\text{no leaf reinfects the root}\mid L)
+  =\Big(1-\frac{\lambda}{1+\lambda}\Big)^{L}
+  =(1+\lambda)^{-L}\le e^{-\lambda L/2}.
+\end{equation}
+(ii) The root stays infected for an $\mathrm{Exp}(1)$ time $T$. On $\{T\ge1\}$,
+during the last unit of time each leaf is infected at time $T$ with probability
+at least $\lambda/(2e)$, so $L$ dominates a $\mathrm{Bin}(K,\lambda/(2e))$
+variable and a Chernoff bound gives $\Prob(L<\lambda K/(4e))\le e^{-\lambda K/(16e)}$.
+(iii) A round fails if too few leaves are infected, or if enough are infected
+and none of them reinfects the root:
+\begin{equation}\label{eq:sis-fail}
+\begin{aligned}
+  \Prob(\text{round fails})
+  &\le\Prob\Big(L<\frac{\lambda K}{4e}\Big)
+  +\Prob\Big(\text{no leaf reinfects the root}\,\Big|\,L\ge\frac{\lambda K}{4e}\Big)\\
+  &\le e^{-\lambda K/(16e)}+e^{-\lambda^2K/(8e)}
+  \le 2e^{-c\lambda^2K},\qquad c=\tfrac{1}{16e}.
+\end{aligned}
+\end{equation}
+(iv) If rounds are roughly independent, the number of rounds is geometric with
+mean at least $\tfrac12e^{c\lambda^2K}$, and each round lasts a time of order one,
+so $\Text$ is at least of order $e^{c\lambda^2K}$.
+
+\emph{\textbf{SIRS}.} Now the root, after recovering, is immune for an
+$\mathrm{Exp}(\eta)$ time $W$.
+(i) Suppose that $N\ge c_0\lambda K$ leaves are infected when the root
+recovers, as in step~(ii) for SIS. During $W$ no leaf can be infected, since
+the root is its only neighbour, and each infected leaf recovers at rate $1$,
+independently. Given $W$, the number $L$ of leaves still infected when the root
+becomes susceptible is therefore $\mathrm{Bin}(N,e^{-W})$.
+(ii) By~\eqref{eq:one-round}, and since $\E[x^L]=(1-p+px)^N$ for
+$L\sim\mathrm{Bin}(N,p)$,
+\[
+  \Prob(\text{round fails}\mid W)=\E\big[(1+\lambda)^{-L}\mid W\big]
+  =\Big(1-\frac{\lambda e^{-W}}{1+\lambda}\Big)^{N}
+  \le e^{-Me^{-W}},\qquad M=\frac{c_0\lambda^2K}{2}.
+\]
+(iii) Averaging over $W$ and substituting $v=Me^{-s}$,
+\begin{equation}\label{eq:sirs-fail}
+  \Prob(\text{round fails})\le\E\big[e^{-Me^{-W}}\big]
+  =\int_0^\infty\eta e^{-\eta s}e^{-Me^{-s}}\,ds
+  =\eta M^{-\eta}\int_0^Mv^{\eta-1}e^{-v}\,dv\asymp(\lambda^2K)^{-\eta},
+\end{equation}
+since the last integral tends to $\Gamma(\eta)$. If $N$ is also at most of
+order $\lambda K$, the same computation with the reverse inequality gives a
+lower bound of the same order.
+(iv) As for SIS, the number of successful rounds is then of order
+$(\lambda^2K)^{\eta}$, and after the last one the remaining leaves recover
+within a time of order $\log K$, which gives the order in
+Theorem~\ref{thm:sirs-star}.
+\end{heuristic}
+
+The argument leaves three steps unjustified: it bounds the failure probability
+only on $\{T\ge1\}$, it assumes that each round begins with of order $\lambda K$
+infected leaves (and, for SIRS, enough susceptible ones), and it treats rounds as
+independent. Still, it shows where the two orders come from.
+In~\eqref{eq:sirs-fail} the root is reinfected as long as about $1/\lambda$
+infected leaves remain when its immunity ends, which is the case unless
+$W>\log(\lambda^2K)$. Since $\Prob(W>\log(\lambda^2K))=(\lambda^2K)^{-\eta}$, the
+failure probability of a round is a power of $\lambda^2K$ rather than
+exponentially small. The dangerous event is therefore a long immune period of
+the hub, during which no new leaves are infected. For SIS we have $W=0$, and the
+failure probability stays exponentially small.
+
+% =====================================================================
+\section{The configuration model}\label{sec:network}
+
+On the network both processes survive at every $\lambda$, but for different
+reasons. For SIS the largest hub is enough. For SIRS it is not, and survival
+comes from many vertices together, a core of vertices of moderate degree when
+$\tau<3$ and hierarchical stars when $\tau>3$. This section explains these
+ideas.
+
+\paragraph{SIS.} The largest hub has degree $d_{\max}\asymp n^{1/(\tau-1)}$, so
+the network contains a star with that many leaves. Adding edges can only help
+SIS, so Theorem~\ref{thm:sis-star} already gives survival for a time
+$\exp(c\lambda^2n^{1/(\tau-1)})$, longer than any power of $n$, at every
+$\lambda>0$. In fact SIS survives for a time at least $\exp(cn)$. Mountford,
+Mourrat, Valesin and Yao prove this for every $\lambda>0$ when $\tau>3$,
+improving the bound $\exp(n^{1-\delta})$ of Chatterjee and Durrett, and remark
+that it holds for every $\tau>2$~\cite[Theorem~1.4]{mountford2016}. For
+$\tau\in(2,3)$ it also follows from the result for SIRS below, since SIRS dies
+out no later than SIS (Lemma~\ref{lem:sirs-sis}).
+
+\paragraph{SIRS.} Under SIRS the network also survives at every $\lambda$, as the
+following theorem shows, but the largest hub is no longer the reason.
+
+\begin{theorem}[{\cite[Theorem~2.1]{he2026}}]\label{thm:HDM}
+Let $\lambda,\eta>0$, $\delta\in(0,1)$ and $\tau>2$. Let $\Text$ be the
+extinction time of SIRS on $\mathrm{CM}_n(d)$ with degree exponent $\tau$,
+started with all vertices infected. Then
+$\Prob\bigl(\Text\ge\exp(n^{1-\delta})\bigr)\to1$ as $n\to\infty$.
+\end{theorem}
+
+For $\tau\in(2,3)$ Lam and Nguyen prove the stronger bound
+$\exp(\Theta(n))$~\cite[Theorem~1.2]{lam2026}, and a single initially infected
+vertex of degree $n^{\varepsilon}$ is already enough~\cite[Remark~3]{he2026}. So
+SIRS, like SIS, has no threshold on the network. The largest hub, however,
+sustains SIRS only for a time of order
+$(\lambda^2d_{\max})^{\eta}\asymp n^{\eta/(\tau-1)}$ by
+Theorem~\ref{thm:sirs-star}, which is polynomial in $n$. The survival must
+therefore come from many vertices together.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  v/.style={circle,draw=black!70,line width=0.5pt,inner sep=0pt,minimum size=8pt},
+  I/.style={v,fill=red!65},
+  R/.style={v,fill=black!30},
+  S/.style={v,fill=white},
+  e/.style={black!45,line width=0.6pt}]
+% (a) star: the root is immune, so no infected leaf can pass the infection on
+\begin{scope}
+  \foreach \a in {0,30,...,330} \draw[e] (0,0) -- (\a:1.6);
+  \foreach \a/\s in {0/I,30/S,60/I,90/I,120/S,150/I,180/S,210/I,240/S,270/I,300/S,330/I}
+    \node[\s] at (\a:1.6) {};
+  \node[R,minimum size=14pt] at (0,0) {};
+  \node at (0,-2.2) {\small (a) a star};
+\end{scope}
+% (b) core: vertices of moderate degree joined by many routes
+\begin{scope}[xshift=5.4cm]
+  \coordinate (c1) at (0,1.55);     \coordinate (c2) at (1.25,1.0);
+  \coordinate (c3) at (1.6,-0.25);  \coordinate (c4) at (0.95,-1.35);
+  \coordinate (c5) at (-0.4,-1.55); \coordinate (c6) at (-1.5,-0.75);
+  \coordinate (c7) at (-1.55,0.6);  \coordinate (c8) at (-0.35,0.55);
+  \coordinate (c9) at (0.45,-0.35);
+  \foreach \u/\w in {c1/c2,c1/c7,c1/c8,c2/c3,c2/c8,c2/c9,c3/c4,c3/c9,c4/c5,
+                     c4/c9,c5/c6,c5/c9,c6/c7,c6/c8,c7/c8,c8/c9,c1/c3,c5/c8}
+    \draw[e] (\u) -- (\w);
+  \foreach \c/\s in {c1/I,c2/S,c3/I,c4/S,c5/R,c6/I,c7/S,c8/R,c9/I}
+    \node[\s] at (\c) {};
+  \node at (0,-2.2) {\small (b) a core};
+\end{scope}
+% legend
+\begin{scope}[xshift=8.6cm,yshift=0.2cm]
+  \node[I] at (0,0.5) {};  \node[right] at (0.2,0.5) {\small infected};
+  \node[R] at (0,0) {};    \node[right] at (0.2,0) {\small recovered (immune)};
+  \node[S] at (0,-0.5) {}; \node[right] at (0.2,-0.5) {\small susceptible};
+\end{scope}
+\end{tikzpicture}
+\caption{Star and core under SIRS. (a)~In a star every path between two
+leaves passes through the root. While the root is immune the infected leaves
+cannot pass on the infection. (b)~In a core, vertices of moderate degree are joined by many paths.
+An immune vertex only blocks the paths through itself, and the infection can
+still spread along the others.}
+\label{fig:star-core}
+\end{figure}
+
+\paragraph{The core ($\tau<3$).} Section~\ref{sec:star} shows why one hub is
+not enough for SIRS. Every path between two leaves of a star passes through its
+root, so one long immune period of the root stops the infection everywhere at
+once. A structure that sustains SIRS must therefore consist of many vertices
+that can each pass the infection on, joined so densely that no single vertex is
+needed. Lam and Nguyen~\cite{lam2026} find such a structure among the vertices
+of moderate degree. The following count, a heuristic of our own, shows why it
+exists only for $\tau<3$.
+
+Fix a large constant $M$ and consider a vertex of degree $d\in[M,2M)$. Write
+$p_d=\Prob(D=d)$. Each half-edge is paired with a uniformly chosen other
+half-edge, so it lands on a vertex of degree $d'$ with probability about
+$d'p_{d'}/\E[D]$, proportional to $d'$. Our vertex therefore has on average
+\begin{equation}\label{eq:similar}
+  \frac{M}{\E[D]}\sum_{d'\in[M,2M)}d'p_{d'}\asymp M^2\,\Prob(D\in[M,2M))\asymp M^{3-\tau}
+\end{equation}
+neighbours with degree in $[M,2M)$. Two effects compete here. Vertices of such
+degree become rarer as $M$ grows, since $\Prob(D\in[M,2M))\asymp M^{-(\tau-1)}$.
+But each of them has about $M$ half-edges, and each half-edge is about $M$ times
+more likely to reach one of them than a vertex of bounded degree. For $\tau<3$
+the second effect wins, so the larger the degrees, the more strongly these
+vertices are connected among themselves. For $\tau>3$ the count tends to $0$,
+and vertices of large degree rarely meet. They are then separated by paths
+through vertices of small degree, which is the situation of the hierarchical
+stars below.
+
+For $\tau<3$ and $M$ large, the vertices with degree in $[M,2M)$ thus form a set
+of about $nM^{-(\tau-1)}$ vertices, a positive fraction of the network, in which
+every vertex has many neighbours. We call this set the \emph{core}. It consists
+of many vertices of large but bounded degree, and not of the few largest hubs,
+whose degree grows with $n$. Lam and Nguyen make this picture rigorous. Their
+assumption $\limsup_{M\to\infty}M^2\,\Prob(D\in[M,f(M)])=\infty$ for some
+function $f$~\cite[Theorem~1.2]{lam2026} is, with $f(M)=2M$, exactly the growth
+in~\eqref{eq:similar}. Under it, the network contains with high probability a
+set of linear size in which every vertex has many neighbours in the set, and in
+which every small group of vertices has many more neighbours than members, a
+so-called vertex expander~\cite[Lemma~4.2 and Definition~4.1]{lam2026}. The
+construction of this set is technical, and we refer to~\cite[Section~4.1]{lam2026}.
+
+The growth in~\eqref{eq:similar} is slow. For $\tau=2.5$ and our degree
+distribution, a vertex with degree in $[M,2M)$ has on average about one
+neighbour in the same class for $M=10$ and about two for $M=100$, and with
+$n=10^4$ only about seven vertices have degree in $[100,200)$. At the sizes we
+simulate the core is therefore small, and our experiments can test it only
+indirectly.
+
+\paragraph{Why a core works when a star does not.} Under SIRS a single path is
+unreliable, because the vertex at its end may be immune when the infection
+arrives. Unlike in a star, an immune vertex in the core blocks only the paths
+through itself, and every infected core vertex has many other core neighbours to pass
+the infection to (Figure~\ref{fig:star-core}). Lam and Nguyen first show that a
+single edge of the core transmits with a probability bounded away from zero.
+There is a constant
+$p=p(\lambda,\eta)>0$ such that a core vertex infected at time $t$ makes a given
+core neighbour infected at time $t+1$ with probability at least $p$, whatever
+the state of that neighbour at time $t$~\cite[Lemma~4.9]{lam2026}. Indeed, with
+positive probability the infected vertex stays infected for one unit of time,
+the neighbour loses its immunity if it has one, the infection crosses the edge,
+and the neighbour has not yet recovered at time $t+1$. The value of $p$ is small when $\lambda$ or $\eta$ is small, but it
+does not depend on $n$.
+
+The second step is a growth argument. Suppose that $a$ core vertices are
+infected, where $a$ is at most a small fraction of the size of the core. By the expander
+property at least $Ka$ core vertices lie within distance one of them, where $K$
+can be made as large as we like by taking $M$ large, and each of these is
+infected one unit of time later with probability at least $p$. Choosing $K$ with $pK\ge3$, on average at
+least $3a$ core vertices are infected one unit of time later. A concentration
+inequality then shows that the number of infected core vertices drops below
+$2a$ only with probability $\exp(-ca^2/n)$~\cite[Lemma~4.10]{lam2026}. Once a
+positive fraction of the core is infected, this is exponentially small in $n$,
+and the infection survives for a time
+$\exp(\Theta(n))$~\cite[Section~4.2]{lam2026}.
+
+The difference with the star lies in what has to go wrong. The star dies when
+its root alone stays immune for too long, which by the
+heuristic~\eqref{eq:sirs-fail} has probability of order $(\lambda^2K)^{-\eta}$
+in each round. The core dies only if many transmissions fail in the same unit
+of time. Small rates $\lambda$ and $\eta$ give a small $p$, so they need a large
+$K$ and hence a large $M$. For $\tau<3$ the count~\eqref{eq:similar} allows any
+$K$, so a core strong enough exists for every $\lambda,\eta>0$, which is why
+there is no threshold. The price is that for small rates the core consists of
+vertices of very large degree, and is only a small, though positive, fraction
+of the network.
+
+\paragraph{Hierarchical stars ($\tau>3$).} For $\tau>3$ there is no core, and
+vertices of large degree are far apart. Ferreira, Sander and Pastor-Satorras
+compare the lifetime of one hub, about $K^{\eta}$ under SIRS, with the time the
+infection needs to reach another hub along a path of vertices of small degree,
+and predict a positive threshold~\cite{ferreira2016}. Theorem~\ref{thm:HDM}
+shows that this prediction is wrong. He, Dhara and Mukherjee find a structure
+that their comparison misses, the \emph{hierarchical star}. It is a centre
+joined to $k$ vertices, each of which is itself the centre of a star with $k$
+leaves~\cite[Definition~4.1]{he2026}. Each of these smaller stars sustains the
+infection only for a time polynomial in $k$, as in Section~\ref{sec:star}, but
+the common centre connects them. When one small star goes quiet because its
+centre is immune, the others are still active and can reinfect it later through
+the common centre, and an immune period of the common centre only pauses the
+exchange while the small stars keep themselves alive. As in the core, there is
+no single vertex whose immunity stops everything. They show that a hierarchical
+star with $k$ branches stays active for a time exponential in a power of
+$k$~\cite[Proposition~4.4]{he2026}.
+
+The rest of their proof places many of these structures in the network. With
+high probability the network contains at least $n^{1-\delta}$ disjoint
+hierarchical stars with $k=n^{\varepsilon}$ branches, and its diameter is of
+order $\log n$, so that an active hierarchical star can reinfect the others
+often enough~\cite[Remark~1 and Section~2.5]{he2026}. This gives the
+stretched-exponential time of Theorem~\ref{thm:HDM}. Their argument works for
+every $\tau>2$, but for $\tau<3$ the core gives the stronger bound
+$\exp(\Theta(n))$.
+
+\paragraph{Bounded degrees.} Every mechanism above relies on vertices of
+unbounded degree. Without them, both processes die out quickly at small
+$\lambda$.
+% Standard first-moment argument; a verified reference is still to be added.
+
+\begin{lemma}\label{lem:bounded}
+Let $G$ be a graph with $n$ vertices and maximum degree at most $D$. Consider the
+SIS or SIRS process on $G$ (for SIRS with any $\eta>0$), started from any state, with
+edge rates $\lambda_{uv}\le\lambda$, where $\lambda D<1$. Then, for all $t\ge0$,
+\[
+  \Prob(\Text>t)\le n\,e^{-(1-\lambda D)t}
+  \qquad\text{and}\qquad
+  \E[\Text]\le\frac{1+\log n}{1-\lambda D}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $N_t$ be the number of infected vertices and $c=1-\lambda D>0$. When $k$
+vertices are infected, $N_t$ decreases by one at rate $k$, through recoveries.
+It increases by one only through an infection along an edge from an infected
+vertex; there are at most $Dk$ such edges, each with rate at most $\lambda$, so
+$N_t$ increases at rate at most $\lambda Dk$. The state space is finite, so by
+Kolmogorov's forward equation $\frac{d}{dt}\E[N_t]$ is the expected rate of
+increase minus the expected rate of decrease, which is at most
+$-c\,\E[N_t]$. Hence $\E[N_t]\le\E[N_0]e^{-ct}\le ne^{-ct}$, and by Markov's
+inequality $\Prob(\Text>t)=\Prob(N_t\ge1)\le\E[N_t]\le ne^{-ct}$. With
+$t_0=(\log n)/c$,
+\[
+  \E[\Text]=\int_0^\infty\Prob(\Text>t)\,dt
+  \le t_0+\int_{t_0}^\infty ne^{-ct}\,dt=\frac{\log n+1}{c}.
+  \qedhere
+\]
+\end{proof}
+
+The degree penalty only lowers the rates, $\lambda/(d_ud_v)^{\mu}\le\lambda$, so
+the lemma also covers the penalised processes. Its main use is for
+interventions. Removing a vertex removes it together with its edges, so the
+degrees of the remaining vertices can only decrease. Remove the fraction $q$ of
+vertices of largest degree, and let $m$ be the smallest integer with
+$(m-2)^{-(\tau-1)}<q$. By the law of large numbers, with high probability fewer
+than $qn$ vertices have degree at least $m$. All of them are then removed, and
+the remaining graph has maximum degree below $m\le3+q^{-1/(\tau-1)}$, a constant.
+By Lemma~\ref{lem:bounded}, for $\lambda<1/(m-1)$ both processes then die out in
+time $O(\log n)$, so removing a positive fraction of the hubs creates a positive
+threshold. For $q=1\%$ and $\tau=2.5$ this gives $m=24$, so the threshold is at
+least $1/23$. Removing a bounded number of hubs does not bound the degrees,
+because the next hubs still have degree of order $n^{1/(\tau-1)}$.
+
+% =====================================================================
+\section{Degree-penalised processes}\label{sec:penalised}
+
+The penalty weakens every edge of a hub, in both directions. For SIS it is
+proved that the hubs stop acting as reservoirs at $\mu=1/2$. For SIRS we argue
+that the core is already lost at $\mu=(3-\tau)/2$, and between these two values
+nothing is proved.
+
+On the star $S_K$ every edge joins the root, of degree $K$, to a leaf, of
+degree $1$, so the penalised process on $S_K$ is the unpenalised process with
+rate $\lambda K^{-\mu}$. Theorems~\ref{thm:sis-star} and~\ref{thm:sirs-star}
+then hold with $\lambda^2K$ replaced by $\lambda^2K^{1-2\mu}$, provided
+$\mu<1/2$. For $\mu>1/2$ the root infects about $\lambda K^{1-\mu}$ leaves per
+round, and each infects it back with probability about $\lambda K^{-\mu}$, so
+the expected number of reinfections $\lambda^2K^{1-2\mu}$ tends to $0$ and the
+star dies in the first round. The penalty is paid twice per round, once in each
+direction.
+
+\begin{theorem}[{\cite[Theorems~2.2 and~2.3]{bartha2023}}]\label{thm:pen-sis}
+Let $\tau>2$, and let $\Text$ be the extinction time of the degree-penalised
+SIS process on $\mathrm{CM}_n(d)$ with degree exponent $\tau$, started with all
+vertices infected.
+\begin{enumerate}
+  \item[(a)] If $0<\mu<1/2$, then for every $\lambda>0$ there is a $C>0$ such
+    that $\Text$ is of order $\exp(Cn)$ with high probability.
+  \item[(b)] If $\mu\in[1/2,1]$ and $\lambda<1$, then
+    $\E[\Text]\le\frac{1}{1-\lambda}\sum_{i=1}^nd_i^{1-\mu}$.
+\end{enumerate}
+\end{theorem}
+
+Part~(a) links many stars by paths through vertices of low degree, which a
+star survives long enough to cross. Part~(b) holds on every finite graph. Its
+proof weighs an infected vertex of degree $d$ by $d^{1-\mu}$ and shows that for
+$\mu\ge1/2$ the total weight decreases on average. Since
+$\sum_id_i^{1-\mu}\le\sum_id_i\approx n\E[D]$, the process dies out in a time
+polynomial in $n$~\cite[Theorem~2.3(b)]{bartha2023}, compared with
+$\exp(\Theta(n))$ in part~(a). For $\mu\ge1/2$ and $\lambda\ge1$
+nothing is proved. We expect a finite critical value $\lambda_c(\mu)\ge1$,
+since edges between vertices of bounded degree are penalised by a bounded
+factor, and on such vertices the infection survives once the rate is large
+enough (for SIRS, see~\cite{friedrich2024}).
+
+For SIRS no result is known, but the following comparison holds.
+
+\begin{lemma}\label{lem:sirs-sis}
+On any finite graph with any edge rates, the SIRS and SIS processes with the
+same rates and the same initial infected set can be coupled so that every
+vertex infected in SIRS is also infected in SIS. In particular the SIRS process
+dies out no later than the SIS process.
+\end{lemma}
+
+\begin{proof}
+Use the same recovery and infection clocks for both processes. An event that
+infects a vertex in SIRS comes from a vertex infected in both processes, so it
+infects it in SIS too, and a recovery removes it from both. Immunity only
+blocks infections in SIRS.
+\end{proof}
+
+So for $\mu\in[1/2,1]$ and $\lambda<1$ the penalised SIRS process also dies
+out in a time polynomial in $n$, at every $\eta$. For $\mu<1/2$ the lemma gives
+nothing, and since stars sustain SIRS only for a polynomial time, the question
+is whether the core survives the penalty. Two vertices with degrees in
+$[M,2M)$ infect each other at rate of order $\lambda M^{-2\mu}$, and
+by~\eqref{eq:similar} such a vertex has about $M^{3-\tau}$ neighbours of similar
+degree. An infected core vertex therefore infects about
+$\lambda M^{3-\tau-2\mu}$ core neighbours, which grows with $M$ if and only if
+$\mu<(3-\tau)/2$. Below this value we expect the argument of~\cite{lam2026} to
+carry over, with survival for a time $\exp(\Theta(n))$. This is a heuristic
+argument, not a proof.
+
+For $(3-\tau)/2\le\mu<1/2$, which is $[1/4,1/2)$ at $\tau=2.5$, SIS survives
+for a time $\exp(\Theta(n))$, while the largest star sustains SIRS only for a
+time polynomial in $n$ and the core argument fails. Whether the hierarchical
+stars of~\cite{he2026} still carry the infection is open. Without penalty the
+two processes agree on the network, so this is the range in which the penalty
+may separate them. Table~\ref{tab:penalised} summarises the section, and
+Section~\ref{sec:exp-penalised} measures the extinction time against $n$ in this
+range.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+ & $\mu<\frac{3-\tau}{2}$ & $\frac{3-\tau}{2}\le\mu<\frac12$
+ & $\mu\ge\frac12$, $\lambda<1$ & $\mu\ge\frac12$, $\lambda\ge1$\\
+\midrule
+SIS  & $\exp(\Theta(n))$, Thm~\ref{thm:pen-sis}(a)
+     & $\exp(\Theta(n))$, Thm~\ref{thm:pen-sis}(a)
+     & polynomial, Thm~\ref{thm:pen-sis}(b) & open\\
+SIRS & $\exp(\Theta(n))$, heuristic & open
+     & polynomial, Lemma~\ref{lem:sirs-sis} & open\\
+\bottomrule
+\end{tabular}
+\caption{Extinction time of the degree-penalised processes on the network with
+$\tau\in(2,3)$, started with all vertices infected. For SIS the survival time
+changes from exponential to polynomial at $\mu=1/2$. For SIRS the core argument
+fails already at $\mu=(3-\tau)/2$, and the range between the two values is
+open.}
+\label{tab:penalised}
+\end{table}
+
+% =====================================================================
+\section{Simulations}\label{sec:results}
+
+We test the picture of Sections~\ref{sec:star}--\ref{sec:penalised} with four
+experiments. Experiments~1--3 (Sections~\ref{sec:exp-star}--\ref{sec:exp-removal})
+test the claim of Section~\ref{sec:network} that SIRS survives on the network
+because of many hubs together and not because of a single one, and
+Experiment~4 (Section~\ref{sec:exp-penalised}) adds the degree penalty.
+
+All runs are exact simulations of the Markov chain of
+Definition~\ref{def:sirs}, with the Gillespie
+algorithm~\cite{gillespie1976,gillespie1977} in the form of Cota and
+Ferreira~\cite{cota2017}, on networks drawn as in Definition~\ref{def:network}.
+Infection attempts are made at the largest edge rate and accepted with the
+ratio of the rate of the edge to this maximum, which gives exactly the rates of
+Definition~\ref{def:sirs}~\cite[Section~2.6]{norris1997}. SIS is simulated as
+SIRS with $\eta=10^6$. Runs still alive at the horizon $T$ are censored, so we
+report the fraction of runs alive at $T$, with binomial error bars, and medians
+and quartiles of $\Text$ rather than means. To compare processes at the same
+distance from their own transition we use the effective threshold
+$\lambda_{50}$, the rate at which half of the runs are alive at $T$, obtained
+from a logistic fit. Table~\ref{tab:parameters} lists the parameters. The code,
+with its seeds, and checks of the simulator against exact mean extinction times
+on small graphs are available at \url{\repourl}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllllll}
+\toprule
+experiment & $\tau$ & $n$ & $\lambda$ & $\mu$ & start, horizon & graphs $\times$ runs\\
+\midrule
+1 star vs network & 2.5, 3.3 & $10^4$ & 0.271, 0.647 & 0 & largest hub, $T=10^3$ & 5 graphs\\
+2 where it sits & 2.5, 3.3 & $10^4$ & $\lambda^*$ & 0 & surviving runs & $5\times20$\\
+3 removing hubs & 2.5 & $2500$--$4\cdot10^4$ & $\lambda_{90}\approx0.39$ & 0 & 5 random, $T=100$ & $20\times25$\\
+4a extinction times & 2.5 & $100$--$51200$ & 0.3--4 & 0.35--0.65 & all, $T=3\cdot10^4$ & 200, new graph each\\
+4b where it sits & 2.5 & $10^4$ & $1.5\,\lambda_{50}$ & 0--2 & all, $[20,100]$ & $4\times10$\\
+\bottomrule
+\end{tabular}
+\caption{Parameters of the experiments. SIRS uses $\eta=1$, and also $\eta=0.2$
+in Experiment~2. In Experiment~1 the two values of $\lambda$ are for $\tau=2.5$
+and $\tau=3.3$; $\lambda_{90}$ is the rate at which the intact network with $n=10^4$ is
+alive at $T$ in $90\%$ of the runs.}
+\label{tab:parameters}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.68\textwidth]{network_vs_star.png}
+\caption{Under SIRS the network survives much longer than the star of its
+largest hub, while under SIS the star survives about as long as the network. Fraction of runs alive at
+time $t$ for the network started at its largest hub (solid) and for the isolated
+star with $K=d_{\max}$ (dashed), one line per graph; $n=10^4$.}
+\label{fig:star}
+\end{figure}
+
+\subsection{Star and network}\label{sec:exp-star}
+
+Section~\ref{sec:network} predicts that the star of the largest hub keeps SIS
+alive as long as the whole network does, but SIRS only for a polynomial time.
+To test this we start the infection at the largest hub of each of five networks
+with $n=10^4$, and run, with the same $\lambda$ and $\eta=1$, the isolated star
+formed by that hub and its $d_{\max}$ neighbours. We do this on both sides of
+$\tau=3$: at $\tau=2.5$ the network has a core, at $\tau=3.3$ it has none
+(rates in Table~\ref{tab:parameters}). Figure~\ref{fig:star} shows the fraction of runs still alive at
+time $t$, one line per graph.
+
+Under SIRS the star dies and the network does not. For $\tau=2.5$ the network
+is alive at $t=10^3$ in $98$--$100\%$ of the runs, while the star typically dies
+after $20$--$50$ time units. Only on the graph with the longest-lived star do a
+few runs (about $2\%$) last until $t=10^3$. For $\tau=3.3$ the network is alive
+in $87$--$97\%$ of the runs, and the star dies even sooner, mostly within
+$10$--$50$ time units. Under SIS the star behaves like the network. For
+$\tau=2.5$ it is still alive at $t=10^3$ in at least $91\%$ of the runs, and for
+$\tau=3.3$ in $53$--$100\%$. So the largest hub alone keeps SIS going for the
+whole horizon, but not SIRS, on both sides of $\tau=3$. Since the runs are cut
+at $t=10^3$, a network curve that stays up shows long survival, not exponential
+survival.
+
+\subsection{Distribution of the infection}\label{sec:exp-where}
+
+If a few hubs carried the epidemic, the infected time would be concentrated
+on them. If instead a core of moderate degrees carries it
+(Section~\ref{sec:network}), the infected time is spread over a positive
+fraction of the vertices, and we call the infection \emph{delocalised}. To see
+which is the case, we run SIS and SIRS with
+$\eta\in\{1,0.2\}$ without penalty, for $\tau\in\{2.5,3.3\}$, each at its own
+rate $\lambda^*$ just above its fitted threshold, so that roughly half of the
+runs survive (values in the legend of Figure~\ref{fig:where}). We use five
+graphs with $n=10^4$ and $20$ runs per graph, and for every surviving run record
+the fraction of time $\rho_v$ that each vertex is infected. We summarise it in
+two ways. The first is $\rho(d)$, the mean of $\rho_v$ over the degree class
+$[2^j,2^{j+1})$ containing $d$, divided by its largest possible value: $1$ for
+SIS, and $\eta/(1+\eta)$ for SIRS, the fraction of time infected of a vertex
+that is reinfected as soon as it becomes susceptible. The second is the share
+curve $S(x)$, the share of the total infected time held by the fraction $x$ of
+vertices of largest degree, which equals $x$ when the hubs are not preferred,
+with the concentration index
+\[
+  G=2\int_0^1\bigl(S(x)-x\bigr)\,dx,
+\]
+which is $0$ if all vertices are infected for the same fraction of time and
+$1-1/n$ if all infected time is on one vertex.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\textwidth]{Localisation1.png}\\[0.5em]
+\includegraphics[width=0.66\textwidth]{Localisation2.png}
+\caption{The hubs are infected almost all the time, but the infected time is
+spread over the whole network. (a)~Top: fraction of time infected $\rho(d)$,
+normalised by its maximum, against the degree; mean and standard error over the
+surviving runs (numbers in the legend). For $\tau=3.3$, SIRS with $\eta=0.2$ has
+no surviving run on the only graph with a vertex in the class $[64,128)$.
+(b)~Bottom: share curve $S(x)$ of the total infected time held by the fraction
+$x$ of vertices of largest degree; dotted: $S(x)=x$; the legend gives $G$. The
+bend at $x\approx0.35$ ($\tau=2.5$) and $x\approx0.20$ ($\tau=3.3$) separates
+the vertices of degree at least $4$ from those of degree $3$. Same runs in
+both panels; $n=10^4$.}
+\label{fig:where}
+\end{figure}
+
+The hubs are infected for almost the largest possible fraction of time, but
+they hold only a small part of the total infected time. In all three processes $\rho(d)$ grows with the degree, from
+about $0.1$ for the lowest degrees to above $0.9$ in the largest degree class,
+and the three curves are close (Figure~\ref{fig:where}a). For $\tau=2.5$ and
+SIRS with $\eta=1$, the largest hub of each graph is infected for a fraction
+$0.47$--$0.495$ of the time, against the maximum $0.5$, but holds only $0.065\%$
+of the total infected time. The $1\%$ of vertices of largest degree hold
+$4$--$5\%$ of it, and the top $10\%$ about $22$--$24\%$
+(Figure~\ref{fig:where}b). Most of the infected time is spent on vertices of
+low degree, because they form the large majority of the vertices. The result
+therefore lies between the two pictures above. The hubs are almost always
+active, as expected for vertices of a core, but most of the infection is found
+elsewhere.
+
+The concentration on hubs is weak in every case, and weaker for $\tau=3.3$. For
+$\tau=2.5$, $G=0.195$ for SIS against $0.174$ for SIRS with both values of
+$\eta$; for $\tau=3.3$, $G=0.105$ against $0.090$ and $0.091$, with standard
+errors of at most $0.004$. SIS is thus slightly more concentrated on the hubs
+than SIRS, and $\eta$ makes no difference. At a larger rate, the same multiple
+of each process's fitted threshold ($2.4$ times for $\tau=2.5$ and $1.3$ times
+for $\tau=3.3$), the concentration is lower and the difference disappears:
+$G=0.112$ for both processes when $\tau=2.5$, and $0.070$ against $0.069$ when
+$\tau=3.3$. These results hold at one size, $n=10^4$, and pool the surviving
+runs of five graphs. Since survival depends on the graph, part of the
+difference between SIS and SIRS may come from which graphs survive.
+
+\subsection{Targeted and random removal}\label{sec:exp-removal}
+
+If the hubs act together, as in the core, removing a small fraction of them
+should stop SIRS, while removing as many random vertices should not. Removing a vertex, as in vaccination, means
+that it is never infected and that its edges never transmit. Removing a fixed fraction $q$ of the hubs bounds the remaining degrees
+by a constant and so creates a threshold (Lemma~\ref{lem:bounded}): at fixed
+$\lambda$ and $q$, survival after removing hubs should not recover as $n$
+grows. We test this for SIRS with $\eta=1$ and $\tau=2.5$, at
+$n\in\{2500,10^4,4\cdot10^4\}$ and $q$ from $0.04\%$ to $10\%$, comparing the
+$qn$ vertices of largest degree with $qn$ random vertices. A run starts from
+five random infected vertices among those not removed and survives if it is
+still infected at $T=100$. The rate $\lambda=0.394$ is the same for all $n$,
+chosen so that the intact network with $n=10^4$ survives in about $90\%$ of the
+runs.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.64\textwidth]{fig_removal_sirs.png}
+\caption{Removing a small fraction of the hubs stops SIRS at every size, while
+removing random vertices has little effect. Survival probability at $T=100$
+($\tau=2.5$, $\eta=1$) against the fraction of removed vertices: hubs (red) and
+random vertices (blue), darker for larger $n$; dotted: the intact network. Error
+bars are two binomial standard errors.}
+\label{fig:removal}
+\end{figure}
+
+Removing hubs has a clear effect already at small fractions, and the effect
+does not weaken as $n$ grows (Figure~\ref{fig:removal}). The intact network survives in about
+$88\%$ of the runs at all three sizes. After removing hubs, survival falls to
+about $0.7$ at $q=0.4\%$, to $0.43$--$0.49$ at $1\%$, to $0.02$--$0.03$ at
+$2\%$, and to $0$ from $4\%$ on. After removing random vertices it stays between
+$0.85$ and $0.90$ up to $4\%$, and above $0.8$ even at $10\%$. The curves for
+the three sizes coincide within the error bars. This is expected, since after
+the removal the remaining graph is again close to a configuration model, whose
+degree law depends on $q$ but not on $n$.
+
+Part of the gap between the strategies comes from the number of contacts
+removed. A half-edge belongs to one of the removed hubs with probability
+$h=\E[D;D>D_q]/\E[D]$, where $D_q$ is the degree cut-off. For $q=1\%$ and
+$\tau=2.5$ this gives $h\approx0.14$, so a fraction $2h-h^2\approx26\%$ of the
+edges is removed, against $2q-q^2\approx2\%$ for random vertices, in agreement
+with the $24$--$27\%$ measured on our graphs. The threshold of
+Lemma~\ref{lem:bounded} is far from sharp. At $q=4\%$ it only covers
+$\lambda<1/10$, while the epidemic already dies at $\lambda=0.394$. Finally,
+survival at $T=100$ from five infected vertices mixes early extinction with a
+lack of persistence, and three sizes up to
+$4\cdot10^4$ show a trend rather than a limit.
+
+\subsection{Degree penalty}\label{sec:exp-penalised}
+
+By Table~\ref{tab:penalised}, at $\lambda<1$ the extinction time of SIS should
+explode with $n$ for $\mu<1/2$ and grow at most polynomially for $\mu\ge1/2$. For
+SIRS the open range is $(3-\tau)/2\le\mu<1/2$, that is $[0.25,0.5)$ at
+$\tau=2.5$. The penalty should also move the infection away from the hubs. A
+vertex of degree $d$ is infected at total rate of order $\lambda d^{1-\mu}$, so
+the infection should concentrate on hubs for $\mu<1$, spread evenly at
+$\mu\approx1$, and sit more on low-degree vertices for $\mu>1$ (heuristic).
+
+We measure the median extinction time against $n$ for SIS and SIRS with
+$\mu\in\{0.35,0.4,0.5,\allowbreak0.6,0.65\}$ at $\lambda=0.9$, just below $1$, so that
+Theorem~\ref{thm:pen-sis}(b) applies for $\mu\ge1/2$. Here $n$ runs from $100$
+to $51200$, with $200$ runs per point, each on a new graph, all vertices
+infected at time $0$, and a cap $T=30000$. Exponential growth shows as a curve
+that reaches the cap within a few doublings of $n$, fast extinction as a
+slowly rising curve. We repeat this for $\lambda$ from $0.3$ to $4$. Finally,
+we compute the share curve $S(x)$ for $\mu$ from $0$ to $2$ at
+$\lambda=1.5\,\lambda_{50}(\mu)$, so that every curve sits at the same relative
+distance above its own threshold. The case $\mu=0$ is the setting of Experiment~2.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.49\textwidth]{fig_penalised_times_SIS.png}\hfill
+\includegraphics[width=0.49\textwidth]{fig_penalised_times_SIRS.png}
+\caption{Both processes change from rapidly growing to slowly growing extinction
+times between $\mu=0.4$ and $\mu=0.5$, and SIRS needs larger $n$ than SIS before
+its extinction time grows rapidly. Median
+extinction time against $n$ for penalised SIS (left) and SIRS (right) at
+$\lambda=0.9$, $\tau=2.5$; bands are quartiles, open circles mark a median at
+the cap.}
+\label{fig:pen-times}
+\end{figure}
+
+For SIS the change lies between $\mu=0.4$ and $\mu=0.5$, as
+Theorem~\ref{thm:pen-sis} predicts (Figure~\ref{fig:pen-times}). At $\mu=0.35$
+and $0.4$ the median reaches the cap at $n=800$ and $n=6400$, while for
+$\mu\ge0.5$ it rises only from about $11$ to $32$ (at $\mu=0.5$) over a
+$500$-fold increase of $n$, far below the polynomial bound. SIRS, for which
+nothing is proved, behaves similarly. For $\mu\ge0.5$ its median also grows
+slowly (from $7$ to $24$ at $\mu=0.5$). At
+$\mu=0.35$ it reaches the cap at $n=6400$, and at $\mu=0.4$ it grows faster and
+faster, from $9$ to $394$, without reaching the cap by $n=51200$. So in the
+range $[0.25,0.5)$, where the core argument fails (Section~\ref{sec:penalised}),
+SIRS still survives for a long time at these sizes, although it needs larger
+$n$ than SIS, which is consistent with Lemma~\ref{lem:sirs-sis}.
+
+At larger $\lambda$ the change moves above $\mu=1/2$, in line with a critical
+value $\lambda_c(\mu)\ge1$. At $\lambda=1.5$ the curve for $\mu=0.5$ reaches the
+cap for both processes, and at $\lambda=3$ the curve for $\mu=0.6$ does.
+Reaching the cap within a few doublings is consistent with exponential growth
+but does not prove it, and the SIRS curve for $\mu=0.4$ could still level off at
+larger $n$. With a finite horizon, even a polynomially long survival can exceed
+the cap at moderate $n$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\textwidth]{fig_infection_share.png}
+\caption{As the penalty grows, the infection moves away from the hubs, and is
+spread evenly near $\mu=1$. Share curve $S(x)$ for penalised SIS (left) and
+SIRS (right), $\tau=2.5$, $n=10^4$, $\lambda=1.5\,\lambda_{50}(\mu)$; the
+diagonal is $S(x)=x$.}
+\label{fig:pen-share}
+\end{figure}
+
+The hubs lose their role in keeping the epidemic alive before they lose their
+share of it (Figure~\ref{fig:pen-share}). A curve above the diagonal means that
+the hubs carry more than their share of the infected time. As $\mu$ grows the
+curves fall towards the diagonal, and they cross it between $\mu=0.75$ and
+$\mu=1$ for SIS and close to $\mu=1$ for SIRS, as the rate $\lambda d^{1-\mu}$
+suggests. At $\mu=0.5$, where survival changes from exponential to polynomial,
+the $10\%$ of vertices of largest degree still carry about $14\%$ of the
+infected time. The two values of $\mu$ therefore play different roles. The
+value $\mu=1/2$ determines whether the hubs sustain the epidemic, while
+$\mu\approx1$ determines where the infection is located.
+
+% =====================================================================
+\section{Discussion and conclusion}\label{sec:discussion}
+
+Under SIS a single hub is enough for long survival. Under SIRS it is not, but
+the network still survives exponentially long, or nearly so. According to the
+theory this is due to a core of many vertices of large degree when $\tau<3$, and
+to hierarchical stars when $\tau>3$ (Table~\ref{tab:overview},
+Figure~\ref{fig:star-core}). Our experiments are consistent with this picture.
+Under SIRS the network survives much longer than the star of its largest hub
+(Experiment~1). The hubs are infected almost all the time, but most of the
+infected time is spread over the rest of the network (Experiment~2), so the
+infection is neither concentrated on the hubs nor spread uniformly. Removing a
+small fraction of the hubs stops SIRS at every size we simulated, whereas
+removing ten times as many random vertices hardly changes survival
+(Experiment~3). This suggests that the hubs matter as a group rather than
+individually, and once they are removed Lemma~\ref{lem:bounded} gives a
+threshold. Part of this effect is due to the many contacts of the hubs, about a
+quarter of all edges for the top $1\%$, and only an edge-matched comparison
+could separate \emph{which} contacts are removed from \emph{how many}. The simulations therefore support the
+existence of a core only indirectly.
+
+\paragraph{The degree penalty.} With the penalty, SIS dies out quickly for
+$\mu\ge1/2$ and $\lambda<1$~\cite{bartha2023}, and by Lemma~\ref{lem:sirs-sis}
+the same holds for SIRS. Below $\mu=1/2$ the theory for SIRS is open. In our
+simulations both processes change behaviour near the same value of $\mu$, while
+the hubs lose their share of the infection only near $\mu=1$ (Experiment~4).
+
+\paragraph{Limitations.} Our results have four main limitations.
+\begin{itemize}
+  \item \emph{Finite size and finite time.} The theorems are asymptotic in $n$;
+    we simulate $n\le5.12\cdot10^4$ and cap time at $T$. Exponential and fast
+    polynomial growth can look alike at these sizes, which is why every claim
+    rests on the trend in $n$, not on one size.
+  \item \emph{Initial condition.} Most theorems start with all vertices infected;
+    Experiment~1 starts from the largest hub and Experiment~3 from five infected
+    vertices, so early extinction mixes with the lack of persistence.
+  \item \emph{Erased graph.} We simulate the erased configuration model, while the
+    theorems are for the multigraph. Erasure removes some edges between hubs, which
+    is exactly where the two differ most.
+  \item \emph{Model choices.} SIS is simulated as SIRS with $\eta=10^6$, and we
+    use only the product penalty and $\eta\in\{1,0.2\}$.
+\end{itemize}
+
+\paragraph{Open questions.} The main open question is whether penalised SIRS
+survives exponentially long for $(3-\tau)/2\le\mu<1/2$; our simulations show
+long survival at $\mu=0.35$ and $0.4$, but cannot distinguish exponential from
+fast polynomial growth. Other open questions concern the critical value
+$\lambda_c(\mu)$ for $\mu\ge1/2$ and SIRS for $\tau>3$, where survival relies on
+hierarchical stars. It would also be interesting to test interventions that
+target the core instead of the largest degrees, for example based on the
+coreness of a vertex~\cite{kitsak2010}.
+
+% =====================================================================
+{\footnotesize
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+
+\bibitem{chatterjee2009}
+S.~Chatterjee and R.~Durrett.
+\newblock Contact processes on random graphs with power law degree distributions have
+  critical value zero.
+\newblock \emph{Ann.\ Probab.}, 37(6):2332--2356, 2009.
+
+\bibitem{lam2024star}
+P.~Lam, O.~Nguyen, and I.~Yang.
+\newblock Optimal bound for survival time of the {SIRS} process on star graphs.
+\newblock arXiv:2412.21138, 2024.
+
+\bibitem{friedrich2024}
+T.~Friedrich, A.~G\"obel, N.~Klodt, M.~S.~Krejca, and M.~Pappik.
+\newblock Analysis of the survival time of the {SIRS} process via expansion.
+\newblock \emph{Electron.\ J.\ Probab.}, 29:1--29, 2024.
+
+\bibitem{lam2026}
+P.~Lam and O.~Nguyen.
+\newblock Supercriticality of the {SIRS} process on random networks.
+\newblock arXiv:2604.28150, 2026.
+
+\bibitem{bartha2023}
+Z.~Bartha, J.~Komj\'athy, and D.~Valesin.
+\newblock Degree-penalized contact processes.
+\newblock arXiv:2310.07040, 2023.
+
+\bibitem{ferreira2016}
+S.~C.~Ferreira, R.~S.~Sander, and R.~Pastor-Satorras.
+\newblock Collective versus hub activation of epidemic phases on networks.
+\newblock \emph{Phys.\ Rev.\ E}, 93:032314, 2016.
+
+\bibitem{he2026}
+Z.~He, S.~Dhara, and D.~Mukherjee.
+\newblock Waning immunity fails to restore a positive epidemic threshold on power-law
+  networks.
+\newblock arXiv:2604.24684, 2026.
+
+\bibitem{cota2017}
+W.~Cota and S.~C.~Ferreira.
+\newblock Optimized {G}illespie algorithms for the simulation of {M}arkovian epidemic
+  processes on large and heterogeneous networks.
+\newblock \emph{Comput.\ Phys.\ Commun.}, 219:303--312, 2017.
+
+\bibitem{gillespie1976}
+D.~T.~Gillespie.
+\newblock A general method for numerically simulating the stochastic time evolution of
+  coupled chemical reactions.
+\newblock \emph{J.\ Comput.\ Phys.}, 22(4):403--434, 1976.
+
+\bibitem{gillespie1977}
+D.~T.~Gillespie.
+\newblock Exact stochastic simulation of coupled chemical reactions.
+\newblock \emph{J.\ Phys.\ Chem.}, 81(25):2340--2361, 1977.
+
+\bibitem{norris1997}
+J.~R.~Norris.
+\newblock \emph{Markov Chains}.
+\newblock Cambridge University Press, 1997.
+
+\bibitem{vanderhofstad2017}
+R.~van der Hofstad.
+\newblock \emph{Random Graphs and Complex Networks}, volume~1.
+\newblock Cambridge University Press, 2017.
+
+\bibitem{hofstad2024}
+R.~van der Hofstad.
+\newblock \emph{Random Graphs and Complex Networks}, volume~2.
+\newblock Cambridge University Press, 2024.
+
+\bibitem{mountford2016}
+T.~Mountford, J.-C.~Mourrat, D.~Valesin, and Q.~Yao.
+\newblock Exponential extinction time of the contact process on finite graphs.
+\newblock \emph{Stochastic Process.\ Appl.}, 126(7):1974--2013, 2016.
+
+\bibitem{luczak1992}
+T.~{\L}uczak.
+\newblock Sparse random graphs with a given degree sequence.
+\newblock In \emph{Random Graphs, Vol.~2 (Pozna\'n, 1989)}, pages 165--182. Wiley, 1992.
+
+\bibitem{hartnett2021}
+G.~S. Hartnett, E.~Parker, T.~R. Gulden, R.~Vardavas, and D.~Kravitz.
+\newblock Modelling the impact of social distancing and targeted vaccination on
+  the spread of {COVID-19} through a real city-scale contact network.
+\newblock \emph{J. Complex Netw.}, 9(6):cnab042, 2021.
+
+\bibitem{leclerc2024}
+Q.~J.~Leclerc, A.~Duval, D.~Guillemot, L.~Opatowski, and L.~Temime.
+\newblock Using contact network dynamics to implement efficient interventions
+  against pathogen spread in hospital settings: a modelling study.
+\newblock \emph{PLoS Medicine}, 21(7), 2024.
+
+\bibitem{pastorsatorras2002}
+R.~Pastor-Satorras and A.~Vespignani.
+\newblock Immunization of complex networks.
+\newblock \emph{Phys.\ Rev.\ E}, 65:036104, 2002.
+
+\bibitem{kitsak2010}
+M.~Kitsak, L.~K. Gallos, S.~Havlin, F.~Liljeros, L.~Muchnik, H.~E. Stanley,
+  and H.~A. Makse.
+\newblock Identificaiftion of influential spreaders in complex networks.
+\newblock \emph{Nat.\ Phys.}, 6:888--893, 2010.
+
+\end{thebibliography}
+}
+
+\end{document}
