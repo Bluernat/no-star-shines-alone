@@ -699,3 +699,15 @@ The report does contain proofs of Lemma 4.2 (first-moment bound) and Lemma 5.2 (
     repository updated (data now included; Experiments 1–2 first version final).
 - **Checks:** Figures 4 and 5 compared by eye with the previous PNGs (same points); the
   Figure 6 rerun reproduces the λ and top-10% values printed in the notebook's saved output.
+
+## 2026-12-15 — Section 4 trimmed; repository pushed
+
+- **Student prompt (Bernat, paraphrased):** in Section 4, remove the sentence on the degree
+  penalty (it belongs to Section 5) and the paragraph on how slowly the core grows at our
+  sizes (not pure mathematics); shorten "Why a core works when a star does not"; push the
+  repository.
+- **AI contribution (LOCAL EDIT, Section 4 only):** removed both passages; the core paragraph
+  went from three paragraphs (438 words) to two (307 words), dropping the informal
+  explanation of why p > 0 and merging the growth argument into the first paragraph. Cited
+  results and their locations unchanged. Created the GitHub repository and pushed `main`.
+- **Checks:** both reports compile (15 pages, no warnings) with identical text.

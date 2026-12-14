@@ -427,50 +427,31 @@ which every small group of vertices has many more neighbours than members, a
 so-called vertex expander~\cite[Lemma~4.2 and Definition~4.1]{lam2026}. The
 construction of this set is technical, and we refer to~\cite[Section~4.1]{lam2026}.
 
-The growth in~\eqref{eq:similar} is slow. For $\tau=2.5$ and our degree
-distribution, a vertex with degree in $[M,2M)$ has on average about one
-neighbour in the same class for $M=10$ and about two for $M=100$, and with
-$n=10^4$ only about seven vertices have degree in $[100,200)$. At the sizes we
-simulate the core is therefore small, and our experiments can test it only
-indirectly.
-
 \paragraph{Why a core works when a star does not.} Under SIRS a single path is
 unreliable, because the vertex at its end may be immune when the infection
 arrives. Unlike in a star, an immune vertex in the core blocks only the paths
-through itself, and every infected core vertex has many other core neighbours to pass
-the infection to (Figure~\ref{fig:star-core}). Lam and Nguyen first show that a
-single edge of the core transmits with a probability bounded away from zero.
-There is a constant
-$p=p(\lambda,\eta)>0$ such that a core vertex infected at time $t$ makes a given
-core neighbour infected at time $t+1$ with probability at least $p$, whatever
-the state of that neighbour at time $t$~\cite[Lemma~4.9]{lam2026}. Indeed, with
-positive probability the infected vertex stays infected for one unit of time,
-the neighbour loses its immunity if it has one, the infection crosses the edge,
-and the neighbour has not yet recovered at time $t+1$. The value of $p$ is small when $\lambda$ or $\eta$ is small, but it
-does not depend on $n$.
-
-The second step is a growth argument. Suppose that $a$ core vertices are
-infected, where $a$ is at most a small fraction of the size of the core. By the expander
-property at least $Ka$ core vertices lie within distance one of them, where $K$
-can be made as large as we like by taking $M$ large, and each of these is
-infected one unit of time later with probability at least $p$. Choosing $K$ with $pK\ge3$, on average at
-least $3a$ core vertices are infected one unit of time later. A concentration
-inequality then shows that the number of infected core vertices drops below
-$2a$ only with probability $\exp(-ca^2/n)$~\cite[Lemma~4.10]{lam2026}. Once a
-positive fraction of the core is infected, this is exponentially small in $n$,
-and the infection survives for a time
+through itself, and every infected core vertex has many other core neighbours to
+pass the infection to (Figure~\ref{fig:star-core}). Lam and Nguyen first show
+that there is a constant $p=p(\lambda,\eta)>0$, not depending on $n$, such that
+a core vertex infected at time $t$ makes a given core neighbour infected at time
+$t+1$ with probability at least $p$, whatever the state of that neighbour at
+time $t$~\cite[Lemma~4.9]{lam2026}. Suppose then that $a$ core vertices are
+infected, with $a$ at most a small fraction of the core. By the expander property
+at least $Ka$ core vertices lie within distance one of them, where $K$ can be made
+as large as we like by taking $M$ large. Choosing $K$ with $pK\ge3$, on average at
+least $3a$ core vertices are infected one unit of time later, and their number
+drops below $2a$ only with probability $\exp(-ca^2/n)$~\cite[Lemma~4.10]{lam2026}.
+Once a positive fraction of the core is infected, this is exponentially small in
+$n$, and the infection survives for a time
 $\exp(\Theta(n))$~\cite[Section~4.2]{lam2026}.
 
-The difference with the star lies in what has to go wrong. The star dies when
-its root alone stays immune for too long, which by the
+The star dies when its root alone stays immune for too long, which by the
 heuristic~\eqref{eq:sirs-fail} has probability of order $(\lambda^2K)^{-\eta}$
-in each round. The core dies only if many transmissions fail in the same unit
-of time. Small rates $\lambda$ and $\eta$ give a small $p$, so they need a large
-$K$ and hence a large $M$. For $\tau<3$ the count~\eqref{eq:similar} allows any
-$K$, so a core strong enough exists for every $\lambda,\eta>0$, which is why
-there is no threshold. The price is that for small rates the core consists of
-vertices of very large degree, and is only a small, though positive, fraction
-of the network.
+in each round, while the core dies only if many transmissions fail in the same
+unit of time. Small rates $\lambda$ and $\eta$ give a small $p$, and hence need a
+large $K$ and a large $M$. For $\tau<3$ the count~\eqref{eq:similar} allows any
+$K$, so a strong enough core exists for every $\lambda,\eta>0$, and there is no
+threshold. For small rates this core consists of vertices of very large degree.
 
 \paragraph{Hierarchical stars ($\tau>3$).} For $\tau>3$ there is no core, and
 vertices of large degree are far apart. Ferreira, Sander and Pastor-Satorras
@@ -533,9 +514,7 @@ $t_0=(\log n)/c$,
 \]
 \end{proof}
 
-The degree penalty only lowers the rates, $\lambda/(d_ud_v)^{\mu}\le\lambda$, so
-the lemma also covers the penalised processes. Its main use is for
-interventions. Removing a vertex removes it together with its edges, so the
+The lemma applies to interventions. Removing a vertex removes it together with its edges, so the
 degrees of the remaining vertices can only decrease. Remove the fraction $q$ of
 vertices of largest degree, and let $m$ be the smallest integer with
 $(m-2)^{-(\tau-1)}<q$. By the law of large numbers, with high probability fewer
