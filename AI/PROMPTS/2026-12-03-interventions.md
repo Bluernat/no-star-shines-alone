@@ -731,3 +731,9 @@ The report does contain proofs of Lemma 4.2 (first-moment bound) and Lemma 5.2 (
   `infection_share.ipynb`; Figure 4 redrawn from `results/figure_4/`, Figure 6 rerun locally.
 - **Checks:** the Figure 6 rerun reproduces the original numbers exactly; report compiles
   (15 pages, no warnings).
+
+## 2026-12-15 (cont.) — Ian's Section 6.1 merged
+
+- **Prompt (Bernat):** "merge IANs part (he only changed section 6.1 and 6.2 i believe) and mine, here. Also, take into account mine is now: safe.tex"
+- **AI contribution:** diffed Ian's file against Bernat's safe.tex. Ian's file was based on an older draft, so only his new text in 6.1 was taken: the opening sentence (with "Section 4" replaced by a \ref) and the explanation of the lower SIS-star survival at τ = 3.3 via λ²d_max (with a colon replaced by a full stop). His 6.2 had no new content. Bernat's figure widths were kept, and a typo in the bibliography ("Identificaiftion") was fixed.
+- **Check:** both reports compile to 15 pages with no warnings. The λ²d_max values 21 and 119 could not be checked by the AI: the first-version Experiment 1 output in the repo does not record d_max per graph for τ = 3.3. Ian should confirm them.
