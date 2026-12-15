@@ -111,6 +111,11 @@ The figures used in the report are in `report/figures/`. To redraw them from the
   intervention studies, the first notebooks). It is in the original group repository,
   `github.com/davidelauro/SIRS-on-STARS`, together with the full Git history.
 
+## Who did what
+
+See [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md): a timeline from the project sheet to the
+report, and the work of each of us.
+
 ## Use of AI
 
 We used Claude Code throughout the project, as the course allowed, following
