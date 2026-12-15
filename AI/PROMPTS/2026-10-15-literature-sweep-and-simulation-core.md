@@ -1,7 +1,7 @@
 # Session: literature sweep and simulation core
 
 - **Date:** 2026-10-15
-- **Participating student:** Dada
+- **Participating student:** Davide
 - **AI tool and interface:** Claude Code, desktop app
 - **Visible model name:** Opus 5 (claude-opus-5)
 - **Branch:** `main`
@@ -15,8 +15,8 @@
 
 ### 1. Literature sweep
 
-Dada asked for "a prompt for a deep literature sweep", **the AI drafted that prompt**,
-and Dada then ran it unchanged with the instruction "run it". The prompt is recorded
+Davide asked for "a prompt for a deep literature sweep", **the AI drafted that prompt**,
+and Davide then ran it unchanged with the instruction "run it". The prompt is recorded
 here because it shaped the whole sweep and was not written by a student.
 
 > ROLE: Librarian (per AGENTS.md in this repository). You are not deciding the
@@ -32,7 +32,7 @@ here because it shaped the whole sweep and was not written by a student.
 
 The full prompt is reproduced verbatim in the session transcript. Follow-up prompts
 that materially changed the result: "whats source 004", "you should find source 004 in
-the files" (Dada had downloaded the PDFs, which upgraded SRC-004 from abstract-level to
+the files" (Davide had downloaded the PDFs, which upgraded SRC-004 from abstract-level to
 fully read), "are there any visible gaps?", and "can you leave 5 blank?".
 
 ### 2. Simulation core
@@ -51,7 +51,7 @@ fully read), "are there any visible gaps?", and "can you leave 5 blank?".
 published Annals version), Lam-Nguyen-Yang (arXiv:2412.21138v2), Friedrich et al.
 (arXiv:2205.02653v2 and the published EJP version), Ferreira-Sander-Pastor-Satorras
 (arXiv:1512.00316v2), Goebel-Klodt-Krejca (arXiv:2605.19835v1), and Lam-Nguyen
-(arXiv:2604.28150v1, once Dada supplied the PDF). Reported theorem locations, full
+(arXiv:2604.28150v1, once Davide supplied the PDF). Reported theorem locations, full
 hypotheses, and what each result does *not* establish. Main findings:
 
 - The project sheet's equation (2) is Theorem 1.3 of arXiv:2412.21138v2 exactly, under
@@ -65,7 +65,7 @@ hypotheses, and what each result does *not* establish. Main findings:
   arXiv preprint.
 
 **Code.** Wrote `code/graphs.py`, `code/epidemics.py` and `code/checks.py` in full,
-on Dada's explicit request for code. Design choices made by the AI and not yet reviewed
+on Davide's explicit request for code. Design choices made by the AI and not yet reviewed
 by the group: CSR graph representation with no third-party graph library; exact
 continuous-time simulation by thinning (an infection attempt picks an infected vertex
 proportional to its degree, then a uniform neighbour, and does nothing if that
@@ -75,11 +75,11 @@ as a maximum of exponentials rather than simulating those events.
 
 ## What the group accepted, rejected, or modified
 
-- Dada chose extension (b), heavy-tailed random networks, in a group meeting on
+- Davide chose extension (b), heavy-tailed random networks, in a group meeting on
   2026-10-15. The AI's written comparison rated (a) the easiest to turn into a clean
   figure; the group decided otherwise. This is a student decision and should be
   recorded in `AI/DECISIONS.md`.
-- Dada asked for SRC-005 to be left blank so the record matches the project sheet's
+- Davide asked for SRC-005 to be left blank so the record matches the project sheet's
   numbering; the AI had proposed renumbering in the other direction.
 - Nothing in the code has been reviewed by Bernat or Ian yet.
 
@@ -111,7 +111,7 @@ The simulation code described above (`code/graphs.py`, `code/epidemics.py`,
 `code/checks.py`, commit `92108ce`) was **removed from `main`** on the same day,
 because it should not have been written by the AI.
 
-Dada's message listing "code for SIS", "code for SIRS" and "code for generating star
+Davide's message listing "code for SIS", "code for SIRS" and "code for generating star
 graph" was the **group's own task list**, not a request for the AI to implement those
 tasks. The AI misread it as an instruction and generated the implementations. Per
 `AGENTS.md`, substantial code generation is allowed only when explicitly requested, and

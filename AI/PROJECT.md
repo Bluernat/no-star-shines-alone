@@ -1,7 +1,7 @@
 # Project
 
 WI4465 Advanced Topics in Probability, Project 1 (`project-sheet.pdf`).
-Group: Bernat Cots, Davide Lauro (Dada), Ian Fontana Rava.
+Group: Bernat Cots, Davide Lauro, Ian Fontana Rava.
 
 ## Question
 

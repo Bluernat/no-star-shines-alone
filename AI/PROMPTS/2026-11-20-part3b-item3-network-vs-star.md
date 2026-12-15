@@ -57,7 +57,7 @@ instead of one colour per graph.
 ## Accepted, rejected, or modified
 
 - Output format (CSV and figure) and script name chosen by Ian.
-- Not yet reviewed by Bernat or Dada.
+- Not yet reviewed by Bernat or Davide.
 
 ## Related commit / pull request
 

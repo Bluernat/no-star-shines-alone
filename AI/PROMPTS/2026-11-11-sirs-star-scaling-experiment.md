@@ -1,7 +1,7 @@
 # Session: SIRS scaling experiment on stars
 
 - **Date:** 2026-11-11
-- **Participating student:** Dada
+- **Participating student:** Davide
 - **AI tool and interface:** Claude Code, VS Code extension
 - **Visible model name:** Sonnet 5.5 (claude-sonnet-5-5)
 - **Branch:** `Dada` (the session started on `main`; `Dada` was then fast-forwarded to
@@ -16,32 +16,32 @@
 - **Purpose:** test numerically that the SIRS survival time on a star grows like
   `K^η` at fixed `λ` (project sheet, task 2), and prepare the final experiment.
 
-**Status of this record: DRAFT written by the AI. Dada reviews the wording.**
+**Status of this record: DRAFT written by the AI. Davide reviews the wording.**
 
 ## Prompts
 
-1. Dada pasted the group's SIS scaling script and asked: "create a similar code for
+1. Davide pasted the group's SIS scaling script and asked: "create a similar code for
    SIRS". The AI wrote `code/check_sirs_polynomial_time.py` on top of the existing
    `run_sirs_gillespie_extinction`.
-2. Dada pasted the task text of the project sheet (task 2, equation (2)) and said:
+2. Davide pasted the task text of the project sheet (task 2, equation (2)) and said:
    "this is the problem we want to tackle".
-3. Dada specified the extinction time: "I = 0".
-4. Dada corrected the direction of the work: "this is not what the project suggests
+3. Davide specified the extinction time: "I = 0".
+4. Davide corrected the direction of the work: "this is not what the project suggests
    to do". The AI had proposed a tolerance rule for `K` and a two-term fit
-   `a x^η + b log K`. Dada redirected to the sheet's plan: log-log plots of `τ`
+   `a x^η + b log K`. Davide redirected to the sheet's plan: log-log plots of `τ`
    against `K` for several `η`, with quantiles and the mean.
-5. Dada asked to "keep the code as simple and intelligible as possible".
-6. Dada asked for a faster simulator and a final-style experiment script ("create
+5. Davide asked to "keep the code as simple and intelligible as possible".
+6. Davide asked for a faster simulator and a final-style experiment script ("create
    both new"). The AI wrote `code/simulate_sirs_star.py` and
    `code/run_sirs_star_experiment.py`.
-7. Dada asked to delete `code/optimized_sirs_check.py` and to "scratch the SIRS
+7. Davide asked to delete `code/optimized_sirs_check.py` and to "scratch the SIRS
    experiments we did so far".
 
 ## What the AI contributed
 
 - **Pilot script** (`check_sirs_polynomial_time.py`): loops over `η`, prints
   quantiles, mean, local slopes and fitted slopes, and plots `τ` against `K`.
-- **One-line change to `simulate_sirs.py`**, at Dada's request: the run now stops when
+- **One-line change to `simulate_sirs.py`**, at Davide's request: the run now stops when
   `I = 0` instead of `I = R = 0`. The docstring was updated.
 - **Star simulator** (`simulate_sirs_star.py`): the same Markov chain on a star, with
   the state reduced to the hub state and the leaf counts, so each event costs O(1).
@@ -52,7 +52,7 @@
   interquartile range, rough), and a calculation of the slope bias that an added
   `log K` term would cause. Neither is verified by resampling or by a simulation.
 
-The AI wrote simulation code here because Dada asked for it explicitly. The earlier
+The AI wrote simulation code here because Davide asked for it explicitly. The earlier
 addendum of 2026-10-15 says the group writes the core simulation code. The three new
 code files have **not been reviewed by Bernat or Ian**.
 
@@ -61,11 +61,11 @@ code files have **not been reviewed by Bernat or Ian**.
 - Accepted: the star simulator, as a faster version of the group's own simulator.
 - Rejected: the tolerance rule and the two-term fit (prompt 4), and
   `optimized_sirs_check.py` (deleted).
-- Modified: the stopping rule is `I = 0` by Dada's decision (see `DEC-001`).
+- Modified: the stopping rule is `I = 0` by Davide's decision (see `DEC-001`).
   `AI/PROJECT.md` still states the other convention.
-- Scratched by Dada: the early pilots at `λ = 0.5` (25 trials) and `λ = 0.2`
+- Scratched by Davide: the early pilots at `λ = 0.5` (25 trials) and `λ = 0.2`
   (80 trials). Their numbers are not used.
-- Simplified at Dada's request: the experiment script (prompt 5).
+- Simplified at Davide's request: the experiment script (prompt 5).
 
 ## How this was checked
 
@@ -75,11 +75,11 @@ code files have **not been reviewed by Bernat or Ian**.
   (`|z| <= 1.6`, KS `p >= 0.21`). This supports that the chain is the same. It is
   not a proof. The comparison script is in the AI's scratchpad, not in the repository.
 - **Experiment script**: smoke-tested on tiny settings (8 trials, `K <= 400`), then run
-  in full by Dada (`EXP-002`). The saved raw times, `summary.txt` and `figure.png`
+  in full by Davide (`EXP-002`). The saved raw times, `summary.txt` and `figure.png`
   are in `results/sirs_star/`. The AI recomputed the tables and the bootstrap intervals
   from the saved files, and they match what the script prints. The AI regenerated
   `summary.txt` with the script's own `analyse()`. The regenerated figure was
-  pixel-identical to Dada's, and the original `figure.png` was kept.
+  pixel-identical to Davide's, and the original `figure.png` was kept.
 - **Timing**: single runs of the star simulator at `λ = 0.2`. At `K = 3200`, `η = 1`
   a run took 0.06 s, against about 15 s for the graph simulator.
 

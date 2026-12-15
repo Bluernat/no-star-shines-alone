@@ -21,7 +21,7 @@ ourselves have no record, so the records make the AI's share look larger than it
 
 - Removed the AI's first simulators and wrote our own (Oct 15).
 - Time cap T = 100 questioned and checked (DEC-001).
-- Round-failure test: the AI misread η; corrected by Dada.
+- Round-failure test: the AI misread η; corrected by Davide.
 - Report: removed a wrong O(log n) claim, a wrong citation for unpenalised SIS, and an
   overclaim ("we prove two results ourselves"); replaced the introduction example.
 

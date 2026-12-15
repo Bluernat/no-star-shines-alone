@@ -67,7 +67,7 @@ edges (not random vertices), and explained how to read the two possible outcomes
 ## Accepted, rejected, or modified
 
 - Ian chose 5 graphs, η ∈ {1, 0.2}, no k = 1000 and n = 10⁴, and accepted the script and
-  experiment names. Not yet reviewed by Bernat or Dada.
+  experiment names. Not yet reviewed by Bernat or Davide.
 
 ## Related commit / pull request
 

@@ -738,16 +738,16 @@ The report does contain proofs of Lemma 4.2 (first-moment bound) and Lemma 5.2 (
 - **AI contribution:** diffed Ian's file against Bernat's safe.tex. Ian's file was based on an older draft, so only his new text in 6.1 was taken: the opening sentence (with "Section 4" replaced by a \ref) and the explanation of the lower SIS-star survival at τ = 3.3 via λ²d_max (with a colon replaced by a full stop). His 6.2 had no new content. Bernat's figure widths were kept, and a typo in the bibliography ("Identificaiftion") was fixed.
 - **Check:** both reports compile to 15 pages with no warnings. The λ²d_max values 21 and 119 could not be checked by the AI: the first-version Experiment 1 output in the repo does not record d_max per graph for τ = 3.3. Ian should confirm them.
 
-## 2026-12-15 (cont.) — Dada's introduction and Table 1 merged
+## 2026-12-15 (cont.) — Davide's introduction and Table 1 merged
 
 - **Prompt (Bernat):** "now, last, dada's merge, he kept changing, so, now read the newer version and change."
-- **AI contribution:** Dada's file was based on an older draft, so only his own changes were taken. These were the new introduction, Table 1 with a τ > 3 column, the opening of the SIRS paragraph in Section 4, and the title case. Corrections made:
+- **AI contribution:** Davide's file was based on an older draft, so only his own changes were taken. These were the new introduction, Table 1 with a τ > 3 column, the opening of the SIRS paragraph in Section 4, and the title case. Corrections made:
   - colons replaced by full stops;
   - "several hubs" changed to "many vertices of large degree";
   - "subcritical on every graph at sufficiently small λ" changed to "for λ < 1 the process then dies out quickly on every graph" (Bartha et al. Thm 2.2);
   - the roadmap now points to the merged simulations section, and our summary of the findings is kept in it;
   - Table 1, τ > 3: SIRS reads "at least exp(n^{1−δ})" and penalised SIRS reads "partly open" (Lemma 5.2).
-- **Rejected:** Dada's replacement of the Mountford et al. sentence by "SIS survives exponentially long for every τ > 2 [Bhamidi–Nam–Nguyen–Sly 2021]". The AI read arXiv:1902.03263. Its long-survival result (Thm 4) assumes E[D²] < ∞, so it covers power laws only for τ > 3. The verified Mountford sentence was kept, and the Bhamidi entry was not added.
+- **Rejected:** Davide's replacement of the Mountford et al. sentence by "SIS survives exponentially long for every τ > 2 [Bhamidi–Nam–Nguyen–Sly 2021]". The AI read arXiv:1902.03263. Its long-survival result (Thm 4) assumes E[D²] < ∞, so it covers power laws only for τ > 3. The verified Mountford sentence was kept, and the Bhamidi entry was not added.
 - **Check:** both reports compile to 15 pages with no warnings, and Table 1 fits the page (checked on the rendered page).
 
 ## 2026-12-15 (cont.) — Mock review and AI statement
@@ -812,3 +812,12 @@ The report does contain proofs of Lemma 4.2 (first-moment bound) and Lemma 5.2 (
   - Earlier this session, Figure 5 data were reproduced exactly by `one_run` with these settings.
   - Both notebooks still parse as JSON.
   - Both reports compile with no warnings (16 pages).
+
+## 2026-12-15 (cont.) — Davide's name
+
+- **Prompt (Bernat):** "now, change Dada for Davide, Dada's name is Davide … just change whenever it says Dada put Davide. and also, remove this: ", together with the full Git history.""
+- **AI contribution:**
+  - "Dada" (Davide's nickname) is replaced by "Davide" in every file of the repository, including the earlier prompt records. The change is only the name and nothing else in those records changed.
+  - Git branch names (`Dada`, `origin/Dada`) are kept, since they are the real names of the branches.
+  - "Davide Lauro (Dada)" becomes "Davide Lauro".
+  - README: ", together with the full Git history" is removed.

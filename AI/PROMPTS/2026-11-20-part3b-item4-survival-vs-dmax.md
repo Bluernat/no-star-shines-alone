@@ -36,7 +36,7 @@ correlated with other graph properties) and asked three questions.
 
 ## Accepted, rejected, or modified
 
-- Not yet reviewed by Bernat or Dada.
+- Not yet reviewed by Bernat or Davide.
 
 ## Related commit / pull request
 

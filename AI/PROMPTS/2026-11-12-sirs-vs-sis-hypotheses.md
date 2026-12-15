@@ -1,7 +1,7 @@
-# Session: SIRS against SIS on a star, test of Dada's hypotheses
+# Session: SIRS against SIS on a star, test of Davide's hypotheses
 
 - **Date:** 2026-11-12
-- **Participating student:** Dada
+- **Participating student:** Davide
 - **AI tool and interface:** Claude Code, VS Code extension
 - **Visible model name:** Sonnet 5.5 (claude-sonnet-5-5)
 - **Branch:** `Dada` (no commit, no branch change)
@@ -11,34 +11,34 @@
 - **Purpose:** test three hypotheses about SIRS on a star (project sheet, task 2):
   SIRS dies sooner than SIS, `τ` increases with `η`, and `τ` increases with `λ`.
 
-**Status of this record: DRAFT written by the AI. Dada reviews the wording.**
+**Status of this record: DRAFT written by the AI. Davide reviews the wording.**
 
 ## Prompts
 
-1. Dada pasted task 2 of the project sheet and gave a prediction: the immune period
+1. Davide pasted task 2 of the project sheet and gave a prediction: the immune period
    works against the epidemic, so SIRS dies sooner than SIS at the same `λ` and `K`,
    and `τ` increases with `η` (low `η` fails soon, high `η` the opposite).
-2. Dada asked whether the experiments use Gillespie time, with exponential gaps
+2. Davide asked whether the experiments use Gillespie time, with exponential gaps
    between events.
-3. Dada asked whether this is a problem for the plots.
-4. Dada asked for an experiment design and simple code, starting from the SIS code, that
+3. Davide asked whether this is a problem for the plots.
+4. Davide asked for an experiment design and simple code, starting from the SIS code, that
    tests, plots and saves results and figures for the hypotheses.
-5. Dada asked for the experiment record and this prompt record ("yes").
-6. Dada asked to make this experiment the first one and to renumber the two earlier SIRS
+5. Davide asked for the experiment record and this prompt record ("yes").
+6. Davide asked to make this experiment the first one and to renumber the two earlier SIRS
    experiments as 2 and 3, because the hypotheses came first.
-7. Dada asked whether Ian had tested other `λ`. The AI checked: Ian's runs (`EXP-003-SIS`,
-   `EXP-004-SIS`) are SIS only. Dada then asked for an experiment "to show that lambda
+7. Davide asked whether Ian had tested other `λ`. The AI checked: Ian's runs (`EXP-003-SIS`,
+   `EXP-004-SIS`) are SIS only. Davide then asked for an experiment "to show that lambda
    doesn't change the first result". The AI ran that as `EXP-004-SIRS`.
-8. Dada said the experiments need not be ultimate (the sheet asks for intuition and a few
+8. Davide said the experiments need not be ultimate (the sheet asks for intuition and a few
    runs) and added a hypothesis, H3: higher `λ` means faster infections and a longer SIRS
    `τ`. The AI ran a quick check in its scratchpad (`h3.py`, `K = 100`, `λ` in
-   {0.1, 0.2, 0.3, 0.5, 1.0}, `η` in {0.5, 1, 2}, 200 runs). Dada then asked to put H3 in
+   {0.1, 0.2, 0.3, 0.5, 1.0}, `η` in {0.5, 1, 2}, 200 runs). Davide then asked to put H3 in
    `EXP-001-SIRS`, merge its code into `check_sirs_vs_sis.py` with the saving lines, and
    delete `EXP-004-SIRS`.
-9. Dada pointed out that the AI's script did not follow the SIS code, as asked. The AI had
-   written its own aggregated-count simulator. Dada asked which simulator the script uses,
+9. Davide pointed out that the AI's script did not follow the SIS code, as asked. The AI had
+   written its own aggregated-count simulator. Davide asked which simulator the script uses,
    then whether it was the optimized one (no: the first version used the AI's own, the
-   rewrite uses the group's graph simulators). Dada also asked to fix the definition of
+   rewrite uses the group's graph simulators). Davide also asked to fix the definition of
    `τ` in `AI/PROJECT.md` (done: `I = 0`, citing DEC-001).
 
 ## What the AI contributed
@@ -54,14 +54,14 @@
   Gillespie function written by the AI for a star with `η = None` for SIS, a process pool
   over the points, `.npz` files. It only borrowed the plot style from
   `check_exponential_time.py`, and the first draft of this record overstated that
-  ("follows"). Dada said they had asked for code similar to the SIS code. Final version: the
+  ("follows"). Davide said they had asked for code similar to the SIS code. Final version: the
   script is rewritten in the structure of `check_exponential_time.py`, calls the group's
   `run_sis_gillespie_extinction` and `run_sirs_gillespie_extinction` on `nx.star_graph(K)`,
   and has no simulator of its own and no process pool. It adds bootstrap intervals, a printed
   test of H1 to H3 and a four-panel figure, which the SIS script does not have. Its
   numbers replaced those of the first version. The group writes the core simulation code
   under the 2026-10-15 addendum, and the file is **not reviewed by Bernat or Ian**.
-- **`EXP-004-SIRS` and `code/check_sirs_vs_sis_lambda.py` (deleted at Dada's request):** the
+- **`EXP-004-SIRS` and `code/check_sirs_vs_sis_lambda.py` (deleted at Davide's request):** the
   same sweep as `EXP-001-SIRS` at `λ` in {0.1, 0.2, 0.3, 0.5} with `K = 9/λ²`, so
   `λ²K = 9`. Its result, given in chat: H1 and H2 held at all four `λ`, and the SIRS/SIS
   ratio depended on `λ`, mostly because the SIS median fell as `λ` rose. The script, the
@@ -105,7 +105,7 @@
 ## Mistakes made by the AI in the session
 
 - The first figure had no legend in panel A. Fixed.
-- The AI wrote its own simulator and a process-pool script although Dada had asked for code
+- The AI wrote its own simulator and a process-pool script although Davide had asked for code
   similar to the SIS code, and the record first said the script "follows" `check_exponential_time.py`.
   Rewritten on the group's simulators.
 - The residual comparison of the log-log and semi-log fits uses four points per curve and
@@ -113,7 +113,7 @@
 
 ## Addendum: renumbering of experiment IDs (2026-11-12)
 
-At Dada's request the SIRS experiment IDs changed. Old to new: `EXP-003` (this session)
+At Davide's request the SIRS experiment IDs changed. Old to new: `EXP-003` (this session)
 to `EXP-001`, `EXP-001` (graph-simulator pilot) to `EXP-002`, `EXP-002` (star scaling run)
 to `EXP-003`. The `-SIS` IDs are unchanged.
 
@@ -127,7 +127,7 @@ after the other two, so the new numbering is logical order, not run order.
 
 ## Addendum: EXP-004-SIRS deleted (2026-11-12)
 
-At Dada's request the AI deleted `code/check_sirs_vs_sis_lambda.py`,
+At Davide's request the AI deleted `code/check_sirs_vs_sis_lambda.py`,
 `results/sirs_vs_sis_lambda/` and the `EXP-004-SIRS` entry and index row. The number is
 retired, with a note below the index in `AI/EXPERIMENTS.md`. H3 moved into
 `EXP-001-SIRS`.
@@ -138,7 +138,7 @@ None yet. All changes are uncommitted on `Dada`.
 
 ## Addendum: process suffix (2026-11-12)
 
-Ian's header in `AI/EXPERIMENTS.md` ends every ID with the process. At Dada's request the
+Ian's header in `AI/EXPERIMENTS.md` ends every ID with the process. At Davide's request the
 four SIRS IDs now end in `-SIRS`: `EXP-001-SIRS` to `EXP-004-SIRS`. The numbers are those of
 the renumbering above. The AI applied the suffix in the same six files. The text of the
 addendum above keeps the unsuffixed IDs, because it describes the earlier change.

@@ -45,7 +45,7 @@ n = 10⁴ (k = 30) and 10⁵ (k = 3000).
 
 ## Accepted, rejected, or modified
 
-- Ian accepted the proposed design. Not yet reviewed by Bernat or Dada.
+- Ian accepted the proposed design. Not yet reviewed by Bernat or Davide.
 
 ## Related commit / pull request
 

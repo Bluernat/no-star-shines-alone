@@ -36,7 +36,7 @@ which sizes, how to log it, and the names.
 ## Accepted, rejected, or modified
 
 - Ian chose all three sizes as panels, a new short experiment entry and the names. Not
-  yet reviewed by Bernat or Dada.
+  yet reviewed by Bernat or Davide.
 
 ## Related commit / pull request
 

@@ -53,7 +53,7 @@ run at lower λ where the SIS stars die.
 
 ## Accepted, rejected, or modified
 
-- Not yet reviewed by Ian, Bernat or Dada. No `AI/EXPERIMENTS.md` entry written yet.
+- Not yet reviewed by Ian, Bernat or Davide. No `AI/EXPERIMENTS.md` entry written yet.
 
 ## Related commit / pull request
 

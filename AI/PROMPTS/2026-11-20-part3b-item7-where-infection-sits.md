@@ -39,7 +39,7 @@ optional PR/n at several n, and asked four questions.
 ## Accepted, rejected, or modified
 
 - Ian accepted the setup and left the optional PR/n for later. Not yet reviewed by Bernat
-  or Dada.
+  or Davide.
 
 ## Related commit / pull request
 

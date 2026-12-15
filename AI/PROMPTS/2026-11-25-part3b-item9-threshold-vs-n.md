@@ -38,7 +38,7 @@ that n ≤ 10⁵ cannot decide the limit n → ∞, and asked four questions.
 ## Accepted, rejected, or modified
 
 - Ian skipped step 1, chose all three η, no n = 3·10⁵, and accepted the names. Not yet
-  reviewed by Bernat or Dada.
+  reviewed by Bernat or Davide.
 
 ## Related commit / pull request
 

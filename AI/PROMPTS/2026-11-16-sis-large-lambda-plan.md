@@ -9,7 +9,7 @@
   `code/check_sis_exponential_time_fast.py` (commit `87436e7`, 2026-11-12);
   `code/check_sis_large_lambda.py`, `results/exp-005-sis/`, `AI/EXPERIMENTS.md` (EXP-005-SIS and its
   index row), this record (2026-11-16, not yet committed)
-- **Purpose:** (1) a fast SIS simulator for larger K, adapted from Dada's
+- **Purpose:** (1) a fast SIS simulator for larger K, adapted from Davide's
   SIRS star code; (2) plan and code an experiment testing whether the λ²K
   scaling holds for large λ.
 
@@ -26,7 +26,7 @@ Prompts (verbatim):
 What the AI contributed:
 
 - Pointed out that the optimized SIRS code is `code/simulate_sirs_star.py`
-  and `code/run_sirs_star_experiment.py` (Dada), not
+  and `code/run_sirs_star_experiment.py` (Davide), not
   `check_sirs_polynomial_time.py`, and adapted those to SIS:
   `code/simulate_sis_star.py` (exact Gillespie on (hub state, number of
   infected leaves), O(1) per event) and an experiment script with λ = 0.2,

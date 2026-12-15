@@ -82,7 +82,7 @@ The AI wrote and ran the localisation comparison (EXP-S02-CM).
 
 ## Accepted, rejected, or modified
 
-- Ian chose the larger SIS λ (option (b)). Results not yet reviewed by Ian, Bernat or Dada.
+- Ian chose the larger SIS λ (option (b)). Results not yet reviewed by Ian, Bernat or Davide.
 
 ## Related commit / pull request
 

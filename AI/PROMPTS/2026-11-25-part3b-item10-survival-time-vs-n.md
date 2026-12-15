@@ -45,7 +45,7 @@ n = 10⁵ is not needed, and proposed stopping at larger n once the median is ce
 
 - Ian first chose (b), asked for a check, then chose (a) after it; chose τ ∈ {2.5, 3.3},
   η ∈ {0.2, 1}, two λ per τ, sizes up to 3·10⁴, and accepted the names. Not yet reviewed
-  by Bernat or Dada.
+  by Bernat or Davide.
 
 ## Related commit / pull request
 

@@ -108,7 +108,7 @@ The figures used in the report are in `report/figures/`. To redraw them from the
 
 - Exploratory work that did not go into the report (star-graph experiments, other
   intervention studies, the first notebooks). It is in the original group repository,
-  `github.com/davidelauro/SIRS-on-STARS`, together with the full Git history.
+  `github.com/davidelauro/SIRS-on-STARS`.
 
 ## Who did what
 

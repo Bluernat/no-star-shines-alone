@@ -39,7 +39,7 @@ bound η/(1 + η) as a check) and asked four questions (sizes, λ, combinations,
 ## Accepted, rejected, or modified
 
 - Ian chose n = 10⁴ only, added λ\*, and accepted the combinations and names. Not yet
-  reviewed by Bernat or Dada.
+  reviewed by Bernat or Davide.
 
 ## Related commit / pull request
 

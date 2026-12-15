@@ -1,7 +1,7 @@
 # Session 2026-11-26: permanent cuts on degree-penalised configuration models (EXP-010-SIRS)
 
 - Date: 2026-11-26
-- Student: Dada (Davide Lauro)
+- Student: Davide Lauro
 - Tool: Claude Code in VS Code, Claude Opus 5.5 (`claude-opus-5-5`)
 - Branch: Dada (working tree also had an unrelated modified `leads.md` and untracked PDFs)
 - Purpose: run the experiment specified below, building on Ian's EXP-I07-CM and EXP-I07b-CM.
@@ -96,9 +96,9 @@ rejected or modified by the students: not yet reviewed.
 
 ### Follow-up prompts that changed the result
 
-- "commit and push what was done so far on my branch" (Dada). The AI pushed the code, the `n = 1000`
+- "commit and push what was done so far on my branch" (Davide). The AI pushed the code, the `n = 1000`
   results and the records to `origin/Dada`.
-- Dada asked whether a finer `λ` was worth it, then: "can you stop the 10^4 to do the finer lambda first
+- Davide asked whether a finer `λ` was worth it, then: "can you stop the 10^4 to do the finer lambda first
   and then resume?" This led to EXP-010b-SIRS; the `n = 10⁴` recalibrated stage was stopped and rerun
   afterwards from its frozen values with the same seeds.
 - "now let's consider the case mu = 0.5 ... can you design an experiment (and conduct the simulations)

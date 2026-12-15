@@ -1,7 +1,7 @@
 # Session: repository scaffold
 
 - **Date:** 2026-10-08
-- **Participating student:** Dada
+- **Participating student:** Davide
 - **AI tool and interface:** Claude Code, desktop app
 - **Visible model name:** Sonnet 5 (claude-sonnet-5)
 - **Branch:** main
@@ -10,11 +10,11 @@
   (created, empty), plus the unmodified template files copied in from
   `student-repository-template`.
 - **Purpose:** set up the shared repository from the course's AI-assisted
-  project template so Bernat, Dada, and Ian can start working together.
+  project template so Bernat, Davide, and Ian can start working together.
 
 ## Initial prompt (paraphrased)
 
-Dada asked Claude Code to set up a shared GitHub repository for the WI4465
+Davide asked Claude Code to set up a shared GitHub repository for the WI4465
 Project 1 group, using the course-supplied `student-repository-template.zip`
 once it was found, and shared the project handout (`project-sheet.pdf`)
 earlier in the conversation.
@@ -37,7 +37,7 @@ earlier in the conversation.
 
 ## What the group accepted, rejected, or modified
 
-- Not yet reviewed by Bernat or Ian. Dada should review this commit's diff
+- Not yet reviewed by Bernat or Ian. Davide should review this commit's diff
   in GitHub Desktop (or `git diff`) before the group relies on it, especially
   the wording in `AI/PROJECT.md`'s "Research question" and "Scope" sections,
   which the AI phrased from the project sheet rather than from a group

@@ -36,7 +36,7 @@ The AI then asked four questions; Ian's answers:
 ## What the group accepted, rejected, or modified
 
 - The protocol choices above were made by Ian from options proposed by the AI.
-- The code and the draft paragraph have not yet been reviewed by Bernat or Dada.
+- The code and the draft paragraph have not yet been reviewed by Bernat or Davide.
 
 ## How this was checked
 
@@ -68,7 +68,7 @@ The AI then asked four questions; Ian's answers:
   saved extinction times (48 of 50 points within one standard error); per-graph survival
   read from the saved files. The interpolated λ\* values are rough (log-linear between
   grid points).
-- **Accepted, rejected, or modified:** not yet reviewed by Bernat or Dada. Open decisions
+- **Accepted, rejected, or modified:** not yet reviewed by Bernat or Davide. Open decisions
   (T_max, refining λ for τ > 3) are left to the group.
 
 ## Item 2: inputs for the scan and EXP-I02-CM (same session)
@@ -91,7 +91,7 @@ The AI then asked four questions; Ian's answers:
 - **How this was checked:** the first 10 values of the new λ grid equal the EXP-I01-CM
   grid; survival non-decreasing in λ for every (η, τ); T_max check from the CSV columns
   (fails at 8 points for η = 0.2, 1 for η = 5, none for η = 1).
-- **Accepted, rejected, or modified:** not yet reviewed by Bernat or Dada.
+- **Accepted, rejected, or modified:** not yet reviewed by Bernat or Davide.
 
 ## Follow-up EXP-I02b-CM (same session)
 
@@ -101,12 +101,12 @@ The AI then asked four questions; Ian's answers:
   (EXP-I02b-CM plan and results).
 - **What the AI contributed:** the hypothesis that the survival near 0.8 at η = 0.2,
   τ = 2.3, n = 10³ comes from one of the 5 graphs; the ID `EXP-I02b-CM` (following the
-  letter convention on Dada's branch, Ian proposed "EXP-I02-CMb or something like
+  letter convention on Davide's branch, Ian proposed "EXP-I02-CMb or something like
   that"); the script, the run, and the interpretation in the entry. The explanation
   "graph 0 behaves like a single star" is marked there as untested.
 - **How this was checked:** the rerun reproduces the EXP-I02-CM survival values exactly
   (0.78, 0.80, 0.86), so the same runs were analysed.
-- **Accepted, rejected, or modified:** not yet reviewed by Bernat or Dada.
+- **Accepted, rejected, or modified:** not yet reviewed by Bernat or Davide.
 
 ## EXP-I03-CM (same session)
 
@@ -121,7 +121,7 @@ The AI then asked four questions; Ian's answers:
   noise); T_max check from the CSV columns (4 failing points at η = 0.2, none at η = 5).
   The expectation written in the plan (η = 0.2 shifts λ\* by about ×3) turned out wrong
   at n = 10⁴ and is recorded as such.
-- **Accepted, rejected, or modified:** not yet reviewed by Bernat or Dada.
+- **Accepted, rejected, or modified:** not yet reviewed by Bernat or Davide.
 
 ## Parameter table, item 2 (same session)
 
@@ -138,7 +138,7 @@ The AI then asked four questions; Ian's answers:
 - **How this was checked:** all numbers computed by script from
   `results/lambda_scan/summary_n{n}_eta{η}.csv`, not copied by hand; the λ\* values
   match the rough values in the EXP-I01-CM, EXP-I02-CM and EXP-I03-CM entries.
-- **Accepted, rejected, or modified:** not yet reviewed by Bernat or Dada.
+- **Accepted, rejected, or modified:** not yet reviewed by Bernat or Davide.
 
 ## Faster scan for n = 10⁵ (continued on 2026-11-20)
 
@@ -160,7 +160,7 @@ The AI then asked four questions; Ian's answers:
   times as `run_point` (same survival and prevalence, matching
   `summary_n1000_eta1.0.csv`), 2–5.5× faster. One n = 10⁵ point (η = 1, τ = 2.5,
   λ = 0.647, T_max = 500) took 147 s.
-- **Accepted, rejected, or modified:** not yet reviewed by Bernat or Dada.
+- **Accepted, rejected, or modified:** not yet reviewed by Bernat or Davide.
 
 ## Related commit / pull request
 

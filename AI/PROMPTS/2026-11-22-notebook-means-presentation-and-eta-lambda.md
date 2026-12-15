@@ -1,7 +1,7 @@
 # Session 2026-11-22: notebook revisions, presentation notebook, eta = lambda = 0.3 check
 
 - Date: 2026-11-22 (work spread over the session)
-- Student: Dada (Davide Lauro)
+- Student: Davide Lauro
 - Tool: Claude Code in VS Code, Claude Sonnet 5.5
 - Branch: Dada
 - Purpose: prepare the first results for the tutor.
