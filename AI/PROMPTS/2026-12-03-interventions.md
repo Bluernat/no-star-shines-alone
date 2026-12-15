@@ -721,3 +721,13 @@ The report does contain proofs of Lemma 4.2 (first-moment bound) and Lemma 5.2 (
   τ > 2. Added one sentence to the caption of Table 2 (LOCAL EDIT): for τ > 3 the SIS row is
   unchanged, and SIRS has no core even at μ = 0, so 0 < μ < 1/2 is open.
 - **Checks:** both reports compile (15 pages, no warnings), identical text.
+
+## 2026-12-15 (cont.) — Figures 4 and 6 simplified
+
+- **Student prompt (Bernat, paraphrased):** Figure 4: y-axis "survival probability",
+  legend without "hubs"/"random", title only "SIRS" plus the colour explanation. Figure 6:
+  shorter title and axis labels, no parameters (they are in the captions).
+- **AI contribution:** label and title changes in `kaggle_removal_sirs.ipynb` and
+  `infection_share.ipynb`; Figure 4 redrawn from `results/figure_4/`, Figure 6 rerun locally.
+- **Checks:** the Figure 6 rerun reproduces the original numbers exactly; report compiles
+  (15 pages, no warnings).
