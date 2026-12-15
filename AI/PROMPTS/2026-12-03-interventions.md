@@ -790,3 +790,25 @@ The report does contain proofs of Lemma 4.2 (first-moment bound) and Lemma 5.2 (
   - the AI statement now mentions only the proof of Lemma 5.2;
   - AI_USE_SUMMARY.md and PROOF_STATUS.md updated to match.
 - **Check:** both reports compile with no warnings (16 pages).
+
+## 2026-12-15 (cont.) — Repository audit, fixes of group A
+
+- **Prompt (Bernat):** "okay, now is good, just have to polish better the github … deeeeep research, direcotry by directory …", then "okay, do all things on A. well done eh".
+- **AI contribution:** audit of the public repository, then these fixes.
+  - **Report:**
+    - §6.4: the top 10% carry about 15% at μ = 0.5, not 14%. The notebook output gives SIS 0.151 and SIRS 0.155.
+    - §6.2: the top 10% in Experiment 2 is about 22%, not 22–24%. The pooled value is 21.8%.
+    - §6.4: "μ = 0 is the setting of Experiment 2" now says it is the unpenalised process of Experiment 2, at a larger rate and with all vertices infected at the start.
+  - **`kaggle_extinction_times.ipynb`:**
+    - The settings are back to those that produced `results/figure_5/`: μ ∈ {0.35, 0.4, 0.5, 0.6, 0.65}, n up to 51 200, cap 30 000.
+    - The "Version 2" note was removed, and the output is now `<PROCESS>.csv`, to be placed in `results/figure_5/`.
+    - The README bullet about the later rerun was removed.
+  - **Other fixes:**
+    - `fig_penalised_extinction_times.py` now says "Figure 5".
+    - `kaggle_removal_sirs.ipynb` now says "Sections 4 and 6.3".
+    - `infection_share.ipynb`: the stored figure output is replaced by the report's Figure 6, since the old output had stale labels. The reference to `penalty_threshold.ipynb`, which is not in the public repository, is replaced by a plain description.
+    - `AI/EXPERIMENTS.md` R4b now says 15%.
+- **Check:**
+  - Earlier this session, Figure 5 data were reproduced exactly by `one_run` with these settings.
+  - Both notebooks still parse as JSON.
+  - Both reports compile with no warnings (16 pages).

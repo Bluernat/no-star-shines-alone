@@ -17,7 +17,7 @@ Seeds are fixed in every script.
 | R2 (Fig. 3) | Where does the infection sit? | first version, λ near each threshold, 20 runs per graph | hubs infected most of the time, but most infected time lies elsewhere | `localisation_sis_vs_sirs.py` → `Localisation1/2.png`, Table 4 (Ian) |
 | R3 (Fig. 4) | Remove hubs or random vertices? | SIRS η = 1, τ = 2.5, λ = 0.394 (intact survival ≈ 0.9 at n = 10⁴), n ∈ {2500, 10⁴, 4·10⁴}, q from 0.04% to 10%, 20 graphs × 25 runs, T = 100 | hubs: 0.43–0.49 at q = 1%, 0.02–0.03 at 2%, 0 from 4%; random: above 0.8 at 10%; sizes agree | `kaggle_removal_sirs.ipynb` → `results/figure_4/` |
 | R4a (Fig. 5) | Extinction time against n with penalty | SIS and SIRS, μ ∈ {0.35, …, 0.65}, λ = 0.9 (also 0.3–4), n 100–51 200, all infected, 200 runs, cap 3·10⁴ | SIS changes between μ = 0.4 and 0.5, as Thm 5.1 predicts; SIRS similar but needs larger n | `kaggle_extinction_times.ipynb`, `fig_penalised_extinction_times.py` → `results/figure_5/` |
-| R4b (Fig. 6) | Share of infected time with penalty | μ from 0 to 2, λ = 1.5 λ₅₀(μ), n = 10⁴, 4 graphs × 10 runs, time counted on [20, 100] | curves reach the diagonal near μ = 1; at μ = 0.5 the top 10% still hold about 14% | `infection_share.ipynb` → `results/figure_6/` |
+| R4b (Fig. 6) | Share of infected time with penalty | μ from 0 to 2, λ = 1.5 λ₅₀(μ), n = 10⁴, 4 graphs × 10 runs, time counted on [20, 100] | curves reach the diagonal near μ = 1; at μ = 0.5 the top 10% still hold about 15% | `infection_share.ipynb` → `results/figure_6/` |
 
 **Not supported by these data:** exponential vs fast polynomial growth in R4a (sizes too
 small); which removed edges matter in R3 (no edge-matched control). λ₅₀ is an effective

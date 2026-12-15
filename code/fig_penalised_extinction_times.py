@@ -1,5 +1,5 @@
 """
-Figure 6 of the report: median extinction time against n, degree-penalised SIS and SIRS (product penalty).
+Figure 5 of the report: median extinction time against n, degree-penalised SIS and SIRS (product penalty).
 
 Data: results/figure_5/SIS.csv and results/figure_5/SIRS.csv (Kaggle, code/kaggle_extinction_times.ipynb),
 columns mu, lam, n, run, t_end, died. All vertices infected at time 0, a fresh graph per run, runs alive at

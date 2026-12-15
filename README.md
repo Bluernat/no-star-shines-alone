@@ -106,9 +106,6 @@ The figures used in the report are in `report/figures/`. To redraw them from the
 
 ## What is not in this repository
 
-- `code/kaggle_extinction_times.ipynb` holds the settings of a later rerun (T = 3000, a
-  finer μ grid). The data of Figure 5, `results/figure_5/`, come from the earlier
-  configuration (T = 3·10^4, μ ∈ {0.35, …, 0.65}, n up to 51 200).
 - Exploratory work that did not go into the report (star-graph experiments, other
   intervention studies, the first notebooks). It is in the original group repository,
   `github.com/davidelauro/SIRS-on-STARS`, together with the full Git history.
