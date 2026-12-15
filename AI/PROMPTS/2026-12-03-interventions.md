@@ -737,3 +737,15 @@ The report does contain proofs of Lemma 4.2 (first-moment bound) and Lemma 5.2 (
 - **Prompt (Bernat):** "merge IANs part (he only changed section 6.1 and 6.2 i believe) and mine, here. Also, take into account mine is now: safe.tex"
 - **AI contribution:** diffed Ian's file against Bernat's safe.tex. Ian's file was based on an older draft, so only his new text in 6.1 was taken: the opening sentence (with "Section 4" replaced by a \ref) and the explanation of the lower SIS-star survival at τ = 3.3 via λ²d_max (with a colon replaced by a full stop). His 6.2 had no new content. Bernat's figure widths were kept, and a typo in the bibliography ("Identificaiftion") was fixed.
 - **Check:** both reports compile to 15 pages with no warnings. The λ²d_max values 21 and 119 could not be checked by the AI: the first-version Experiment 1 output in the repo does not record d_max per graph for τ = 3.3. Ian should confirm them.
+
+## 2026-12-15 (cont.) — Dada's introduction and Table 1 merged
+
+- **Prompt (Bernat):** "now, last, dada's merge, he kept changing, so, now read the newer version and change."
+- **AI contribution:** Dada's file was based on an older draft, so only his own changes were taken. These were the new introduction, Table 1 with a τ > 3 column, the opening of the SIRS paragraph in Section 4, and the title case. Corrections made:
+  - colons replaced by full stops;
+  - "several hubs" changed to "many vertices of large degree";
+  - "subcritical on every graph at sufficiently small λ" changed to "for λ < 1 the process then dies out quickly on every graph" (Bartha et al. Thm 2.2);
+  - the roadmap now points to the merged simulations section, and our summary of the findings is kept in it;
+  - Table 1, τ > 3: SIRS reads "at least exp(n^{1−δ})" and penalised SIRS reads "partly open" (Lemma 5.2).
+- **Rejected:** Dada's replacement of the Mountford et al. sentence by "SIS survives exponentially long for every τ > 2 [Bhamidi–Nam–Nguyen–Sly 2021]". The AI read arXiv:1902.03263. Its long-survival result (Thm 4) assumes E[D²] < ∞, so it covers power laws only for τ > 3. The verified Mountford sentence was kept, and the Bhamidi entry was not added.
+- **Check:** both reports compile to 15 pages with no warnings, and Table 1 fits the page (checked on the rendered page).

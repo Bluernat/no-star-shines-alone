@@ -33,7 +33,7 @@
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Text}{\tau_{\mathrm{ext}}}
 
-\title{No star shines alone}
+\title{No Star Shines Alone}
 \author{Bernat Cots \quad Davide Lauro \quad Ian Fontana Rava\\[0.3em]
 \small Advanced Topics in Probability (WI4465), Project 1, TU Delft}
 \date{\today}
@@ -48,76 +48,96 @@
 % =====================================================================
 \section{Introduction}\label{sec:intro}
 
-Contact networks have a few individuals with far more contacts than the
-typical person. In a study done on a contact network of more than $200\,000$ people, built from
-the mobile-phone data of a whole city, most people had at most ten contacts,
-while a few had very many~\cite{hartnett2021}. This also happens in a long-term care facility, a small group of staff and patients has far more contacts than
-everyone else~\cite{leclerc2024}. We call these individuals \emph{hubs}. The usual
-view is that hubs keep epidemics alive, and that immunising them is the most
-efficient intervention~\cite{pastorsatorras2002}.
+In empirical contact networks, a small minority of individuals have
+substantially more contacts than most others. In a city-wide contact network of
+more than 200{,}000 people, reconstructed from mobile-phone data, most
+individuals had at most ten contacts and a small fraction far
+more~\cite{hartnett2021}, and the same holds among staff and patients in
+long-term care facilities~\cite{leclerc2024}. We refer to these individuals as
+\emph{hubs}. We study the role of hubs under two standard epidemic models. In
+both, infection passes from an infected individual to their contacts. Under SIS
+an infected individual recovers and is at once susceptible to reinfection, as
+with MRSA carriage in hospitals. Under SIRS recovery confers immunity for a
+period, after which the individual becomes susceptible again, as with influenza
+or COVID-19. Hubs are generally considered key to persistence in both, and the
+most effective targets for immunisation, because of their many
+contacts~\cite{pastorsatorras2002}.
 
-For an infection without immunity (the SIS process), the role of a hub is
-well understood. A hub infects many of its neighbours, recovers, and is then
-reinfected by one of them before all of them have recovered. A hub with $K$ contacts repeats this cycle for a
-time of order $\exp(c\lambda^2K)$, where $\lambda$ is the infection
+This intuition is well supported for SIS, where a hub sustains infection through
+repeated reinfection. A hub with \(K\) contacts keeps the infection alive for a
+time of order \(\exp(\lambda^2K/10)\), where \(\lambda\) is the infection
 rate~\cite[Lemma~1.1]{chatterjee2009}. On networks with power-law degrees the
-largest hub grows with the population, so SIS survives for a long time at every
-$\lambda>0$, that is, there is no epidemic threshold~\cite{chatterjee2009}.
+largest hub grows with the population, so this time exceeds any power of the
+network size at every \(\lambda>0\), and there is no epidemic threshold. Under
+SIRS the picture changes. Temporary immunity prevents a hub from being
+reinfected while its neighbours are still infectious, so a single hub sustains
+infection only for a time polynomial in \(K\)~\cite{friedrich2024,lam2024star}.
+Yet on configuration-model networks with power-law degrees, SIRS epidemics
+survive for times exponential, or nearly exponential, in the population
+size~\cite{lam2026,he2026}. How can such long survival be explained if a single
+hub cannot sustain infection for more than polynomial time?
 
-If recovered individuals are temporarily immune (the SIRS process), this
-mechanism no longer works. The hub is immune exactly when its neighbours could
-reinfect it, and a single hub keeps the infection alive only for a time
-polynomial in $K$~\cite{friedrich2024,lam2024star}. Nevertheless, on
-heavy-tailed random networks SIRS still survives for a time exponential, or
-nearly exponential, in the population size~\cite{lam2026,he2026}. The survival
-must therefore come from something other than a single hub.
+We bring together recent work showing that many vertices of large degree
+sustain infection collectively, in one of two forms set by the heaviness of the
+degree tail~\cite{lam2026,he2026}. When the tail is heavy enough, vertices of
+large but bounded degree lie close enough to form a core
+(Figure~\ref{fig:star-core}). None of them sustains infection alone, but they
+reinfect one another and the core survives as a unit. When the tail is lighter,
+these vertices are too far apart and infection is relayed between nested stars
+instead. Both mechanisms rely on hubs, and removing a positive fraction of them
+creates an epidemic threshold (Lemma~\ref{lem:bounded}).
 
-A second modification, closer to real contact patterns, is a \emph{degree
-penalty}. Here a person with many contacts spends less time with each of them,
-so that every edge of a hub transmits the infection at a lower
-rate~\cite{bartha2023}. For SIS, a penalty above a critical value makes the
-epidemic die out quickly when the infection rate is small~\cite{bartha2023}.
-For SIRS much less is known.
+We further consider a variant that brings the model closer to real contact
+patterns. A person divides a limited amount of contact time among their
+contacts, so an edge between two well-connected people is used less. This
+product penalty replaces \(\lambda\) by \(\lambda/(d_ud_v)^\mu\), with \(d_u\)
+and \(d_v\) the degrees at the two ends of the edge~\cite{bartha2023}. Under SIS
+hubs stop sustaining infection once \(\mu\geq1/2\), and for \(\lambda<1\) the
+process then dies out quickly on every graph~\cite{bartha2023}. Much less is
+known about SIRS, but on the same graph and from the same initial configuration
+the two processes can be coupled so that every vertex infected under SIRS is
+also infected under SIS, bounding SIRS survival by SIS
+survival~\cite{friedrich2024}. The coupling also holds under a penalty
+(Lemma~\ref{lem:sirs-sis}), so penalised SIRS dies out quickly in the same
+range.
 
-In this report we study why a reinfecting epidemic survives on a
-heavy-tailed network although no single hub can sustain it, and whether this is
-still the case with a degree penalty. In Sections~\ref{sec:star}
-to~\ref{sec:penalised} we combine the known theory, which is summarised in
-Table~\ref{tab:overview}. Under SIRS the role of the single hub is taken over by
-a core of many vertices of large degree (Figure~\ref{fig:star-core}). Two simple
-facts that we use later follow from standard arguments, which we write out for
-our setting. Removing a positive fraction of the hubs creates an epidemic
-threshold (Lemma~\ref{lem:bounded}), and penalised SIRS dies out no later than
-penalised SIS (Lemma~\ref{lem:sirs-sis}). In
-Section~\ref{sec:results} we test this picture with four simulation experiments.
-Under SIRS the network survives much longer than the star of its largest hub.
-The hubs are infected almost all the time, but most of the infection is found
-elsewhere in the network. Removing a small fraction of the hubs stops the
-epidemic, while random removal does not. With the penalty, both processes go
-from long to short survival close to $\mu=1/2$. The model is defined in
-Section~\ref{sec:model}, and Section~\ref{sec:discussion} discusses the results.
+We summarise these survival times, on a single star and on power-law networks,
+in Table~\ref{tab:overview}, and test this picture with four simulation
+experiments. Under SIRS the network survives much longer than the star of its
+largest hub. The hubs are infected almost all the time, but most of the
+infection is found elsewhere in the network. Removing a small fraction of the
+hubs stops the epidemic, while random removal does not. With the penalty, both
+processes go from long to short survival close to $\mu=1/2$.
+Section~\ref{sec:model} defines the SIRS process, the configuration model and
+the degree penalty. Sections~\ref{sec:star} to~\ref{sec:penalised} review the
+theory, from the single star to the two survival mechanisms and the penalised
+process, and give the arguments for Lemmas~\ref{lem:bounded}
+and~\ref{lem:sirs-sis}. Section~\ref{sec:results} describes the simulations and
+presents the four experiments, and Section~\ref{sec:discussion} discusses their
+implications and limitations.
 
 \begin{table}[t]
 \centering
 \small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{llcl}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccl}
 \toprule
-process & one hub (star $S_K$) & is one hub enough? & network, $\tau\in(2,3)$\\
+process & one hub (star $S_K$) & enough? & network, $\tau\in(2,3)$ & network, $\tau>3$\\
 \midrule
-SIS & $\exp(\Theta(\lambda^2K))$ & yes & $\exp(\Omega(n))$\\
-SIRS & polynomial in $K$ & no & $\exp(\Theta(n))$\\
-penalised SIS, $\mu<\frac12$ & $\exp(\Theta(\lambda^2K^{1-2\mu}))$ & yes & $\exp(\Theta(n))$\\
-penalised SIS, $\mu\ge\frac12$, $\lambda<1$ & polynomial in $K$ & no & polynomial in $n$\\
-penalised SIRS & polynomial in $K$ & no & partly open (Table~\ref{tab:penalised})\\
+SIS & $\exp(\Omega(\lambda^2K))$ & yes & $\exp(\Omega(n))$ & $\exp(\Omega(n))$\\
+SIRS & polynomial in $K$ & no & $\exp(\Theta(n))$ & at least $\exp(n^{1-\delta})$\\
+penalised SIS, $\mu<\frac12$ & $\exp(\Omega(\lambda^2K^{1-2\mu}))$ & yes & $\exp(\Theta(n))$ & $\exp(\Theta(n))$\\
+penalised SIS, $\mu\geq\frac12$, $\lambda<1$ & polynomial in $K$ & no & polynomial in $n$ & polynomial in $n$\\
+penalised SIRS & polynomial in $K$ & no & partly open (Table~\ref{tab:penalised}) & partly open\\
 \bottomrule
 \end{tabular}
-\caption{Survival time on one hub and on the network with $n$ vertices and
-power-law exponent $\tau\in(2,3)$, started with all vertices infected. One hub is
-called \emph{enough} if the star of the largest hub alone survives longer than
-any power of $n$, for every $\lambda$. This holds for SIS with $\mu<1/2$, but not
-for SIRS, where the network nevertheless survives exponentially long. Precise
-statements are given in Sections~\ref{sec:star}--\ref{sec:penalised}.}
+\caption{Survival time on one hub, started with only the root infected, and on
+the network with $n$ vertices and power-law exponent $\tau$, started with all
+vertices infected. One hub is called \emph{enough} if the star of the largest
+hub alone survives longer than any power of $n$, for every $\lambda$. This holds
+for SIS with $\mu<1/2$, but not for SIRS, where the network nevertheless
+survives for a superpolynomial time. Precise statements are given in
+Sections~\ref{sec:star}--\ref{sec:penalised}.}
 \label{tab:overview}
 \end{table}
 
@@ -324,8 +344,10 @@ that it holds for every $\tau>2$~\cite[Theorem~1.4]{mountford2016}. For
 $\tau\in(2,3)$ it also follows from the result for SIRS below, since SIRS dies
 out no later than SIS (Lemma~\ref{lem:sirs-sis}).
 
-\paragraph{SIRS.} Under SIRS the network also survives at every $\lambda$, as the
-following theorem shows, but the largest hub is no longer the reason.
+\paragraph{SIRS.} Under SIRS the same argument gives much less, since the star
+of the largest hub sustains the infection only for a polynomial time. The
+infection nevertheless survives on the network for a superpolynomial time at
+every $\lambda$, as the following theorem shows.
 
 \begin{theorem}[{\cite[Theorem~2.1]{he2026}}]\label{thm:HDM}
 Let $\lambda,\eta>0$, $\delta\in(0,1)$ and $\tau>2$. Let $\Text$ be the
