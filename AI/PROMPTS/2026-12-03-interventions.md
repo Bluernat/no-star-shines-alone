@@ -757,3 +757,25 @@ The report does contain proofs of Lemma 4.2 (first-moment bound) and Lemma 5.2 (
   - a list of points a grader could flag in the repository, the report and the AI records (given in the chat, not saved);
   - an unnumbered "AI statement" section before the references, drafted by the AI from the records.
 - **Check:** both reports compile to 15 pages with no warnings. The statement says that we checked the cited theorems in the papers. For SRC-008 and SRC-009 this is only true once one of us has checked them.
+
+## 2026-12-15 (cont.) — Ian's Experiment 1–2 code and new figures
+
+- **Prompt (Bernat):** "for 4, look at IANs code, what he used to run, look that now the legend, the value, and thigns might be different. (see that now the legend of figure 3 doesn't have G, so we have to put it aswell. all has to be well explained."
+- **AI contribution:**
+  - **Code and data:** the report's old Figures 2–3 were checked to be byte-identical to Ian's figures on `ian-part3b` before his commit b78f383. His code and data were copied into the public repo, with their dependencies:
+    - scripts `item3_network_vs_star.py`, `item3_sis_network_vs_star.py`, `item3_sirs_vs_sis_plot.py`, `localisation_sis_vs_sirs.py`, `item6_infection_by_degree.py`, `run_point.py` and `simulate_sis_cm.py`;
+    - CSVs `results/item3/`, `results/item3_sis/`, `results/item6/` and `results/localisation/`.
+  - **Removed:** the unused exp1/exp2 scripts and their Kaggle copies.
+  - **Figures:** replaced by Ian's new versions from b78f383. Their legends no longer give λ*, the surviving runs or G.
+  - **Report:**
+    - new Table 4 with λ*, surviving runs and G (from `concentration_index.csv`);
+    - the Figure 3 caption and the Experiment 2 text now refer to that table instead of the legend;
+    - Table 3 rows 1–2 corrected (5×100 runs; start from 5 random vertices with T = 10³ for Experiment 2);
+    - the text now says that SIS in Experiments 1–2 uses a direct SIS simulator, not η = 10⁶;
+    - Localisation figures at 0.8 width.
+  - **Checks and README:** `check_simulator.py` now also checks `simulate_sis_cm.py`, and the README was updated.
+- **Check:**
+  - `check_simulator.py` passes, and the new SIS check is 0.1 standard errors from the exact value.
+  - `localisation_sis_vs_sirs.py plot` redraws Ian's figures from the CSVs (under 1% of pixels differ, from font rendering).
+  - Ian's λ²d_max values of 21 and 119 are confirmed in `results/item3_sis/network_vs_star.csv` (20.54 → 53%, 118.65 → 100%).
+  - Both reports compile with no warnings, now 16 pages.

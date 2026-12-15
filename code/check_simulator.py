@@ -13,7 +13,8 @@ two standard errors.
 
 Checked:
 1. simulate_sirs_cm.py (one rate lambda on every edge), SIRS on a star with 3 leaves;
-2. the same simulator with eta = 10^6, against the exact SIS chain (this is how we simulate SIS);
+2. the same simulator with eta = 10^6, against the exact SIS chain (SIS in Experiment 4), and
+   simulate_sis_cm.py, the SIS simulator without recovered state (SIS in Experiments 1 and 2);
 3. the simulator with a rate per edge used in the notebooks (product penalty), on a path with
    two different rates. Its code is read from kaggle_extinction_times.ipynb, so the check
    runs exactly the function used there.
@@ -29,6 +30,7 @@ from numba import njit
 
 from graph_format import Graph
 from simulate_sirs_cm import simulate_sirs
+from simulate_sis_cm import simulate_sis
 
 S, I, R = 0, 1, 2
 RUNS = 20000
@@ -80,6 +82,9 @@ compare("SIRS on a star", times, exact_mean_extinction_time(4, {e: lam for e in 
 # 2. SIS = SIRS with eta = 10^6, same star
 times = [simulate_sirs(star, lam, 1e6, [0], 1e9, record_dt=1e9, seed=s)[0] for s in range(RUNS)]
 compare("SIS on a star (eta = 10^6)", times,
+        exact_mean_extinction_time(4, {e: lam for e in star_edges}, 1.0, [0], sis=True))
+times = [simulate_sis(star, lam, [0], 1e9, record_dt=1e9, seed=s)[0] for s in range(RUNS)]
+compare("SIS on a star (simulate_sis_cm)", times,
         exact_mean_extinction_time(4, {e: lam for e in star_edges}, 1.0, [0], sis=True))
 
 # 3. simulator with a rate per edge: path 0 - 1 - 2 with rates 0.3 and 2.0, vertex 1 infected

@@ -667,8 +667,9 @@ algorithm~\cite{gillespie1976,gillespie1977} in the form of Cota and
 Ferreira~\cite{cota2017}, on networks drawn as in Definition~\ref{def:network}.
 Infection attempts are made at the largest edge rate and accepted with the
 ratio of the rate of the edge to this maximum, which gives exactly the rates of
-Definition~\ref{def:sirs}~\cite[Section~2.6]{norris1997}. SIS is simulated as
-SIRS with $\eta=10^6$. Runs still alive at the horizon $T$ are censored, so we
+Definition~\ref{def:sirs}~\cite[Section~2.6]{norris1997}. SIS is simulated
+directly, without a recovered state, in Experiments~1 and~2, and as SIRS with
+$\eta=10^6$ in Experiment~4. Runs still alive at the horizon $T$ are censored, so we
 report the fraction of runs alive at $T$, with binomial error bars, and medians
 and quartiles of $\Text$ rather than means. To compare processes at the same
 distance from their own transition we use the effective threshold
@@ -685,8 +686,8 @@ on small graphs are available at \url{\repourl}.
 \toprule
 experiment & $\tau$ & $n$ & $\lambda$ & $\mu$ & start, horizon & graphs $\times$ runs\\
 \midrule
-1 star vs network & 2.5, 3.3 & $10^4$ & 0.271, 0.647 & 0 & largest hub, $T=10^3$ & 5 graphs\\
-2 where it sits & 2.5, 3.3 & $10^4$ & $\lambda^*$ & 0 & surviving runs & $5\times20$\\
+1 star vs network & 2.5, 3.3 & $10^4$ & 0.271, 0.647 & 0 & largest hub, $T=10^3$ & $5\times100$\\
+2 where it sits & 2.5, 3.3 & $10^4$ & $\lambda^*$ & 0 & 5 random, $T=10^3$ & $5\times20$\\
 3 removing hubs & 2.5 & $2500$--$4\cdot10^4$ & $\lambda_{90}\approx0.39$ & 0 & 5 random, $T=100$ & $20\times25$\\
 4a extinction times & 2.5 & $100$--$51200$ & 0.3--4 & 0.35--0.65 & all, $T=3\cdot10^4$ & 200, new graph each\\
 4b where it sits & 2.5 & $10^4$ & $1.5\,\lambda_{50}$ & 0--2 & all, $[20,100]$ & $4\times10$\\
@@ -747,9 +748,10 @@ fraction of the vertices, and we call the infection \emph{delocalised}. To see
 which is the case, we run SIS and SIRS with
 $\eta\in\{1,0.2\}$ without penalty, for $\tau\in\{2.5,3.3\}$, each at its own
 rate $\lambda^*$ just above its fitted threshold, so that roughly half of the
-runs survive (values in the legend of Figure~\ref{fig:where}). We use five
-graphs with $n=10^4$ and $20$ runs per graph, and for every surviving run record
-the fraction of time $\rho_v$ that each vertex is infected. We summarise it in
+runs survive (values in Table~\ref{tab:where}). We use five graphs with
+$n=10^4$ and $20$ runs per graph, each started from five random infected
+vertices, and for every run still alive at $T=10^3$ record the fraction of time
+$\rho_v$ in $[0,T]$ that each vertex is infected. We summarise it in
 two ways. The first is $\rho(d)$, the mean of $\rho_v$ over the degree class
 $[2^j,2^{j+1})$ containing $d$, divided by its largest possible value: $1$ for
 SIS, and $\eta/(1+\eta)$ for SIRS, the fraction of time infected of a vertex
@@ -763,17 +765,40 @@ with the concentration index
 which is $0$ if all vertices are infected for the same fraction of time and
 $1-1/n$ if all infected time is on one vertex.
 
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llccc}
+\toprule
+$\tau$ & process & $\lambda^*$ & surviving runs & $G$\\
+\midrule
+2.5 & SIS & 0.161 & 53 & $0.195\pm0.004$\\
+    & SIRS, $\eta=1$ & 0.20 & 60 & $0.174\pm0.004$\\
+    & SIRS, $\eta=0.2$ & 0.23 & 56 & $0.174\pm0.003$\\
+\midrule
+3.3 & SIS & 0.398 & 45 & $0.105\pm0.001$\\
+    & SIRS, $\eta=1$ & 0.52 & 67 & $0.090\pm0.001$\\
+    & SIRS, $\eta=0.2$ & 0.55 & 21 & $0.091\pm0.001$\\
+\bottomrule
+\end{tabular}
+\caption{Rate $\lambda^*$, number of surviving runs out of $100$, and
+concentration index $G$ (mean and standard error over the surviving runs) for
+the runs of Figure~\ref{fig:where}; $n=10^4$.}
+\label{tab:where}
+\end{table}
+
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.66\textwidth]{Localisation1.png}\\[0.5em]
-\includegraphics[width=0.66\textwidth]{Localisation2.png}
+\includegraphics[width=0.8\textwidth]{Localisation1.png}\\[0.5em]
+\includegraphics[width=0.8\textwidth]{Localisation2.png}
 \caption{The hubs are infected almost all the time, but the infected time is
 spread over the whole network. (a)~Top: fraction of time infected $\rho(d)$,
 normalised by its maximum, against the degree; mean and standard error over the
-surviving runs (numbers in the legend). For $\tau=3.3$, SIRS with $\eta=0.2$ has
+surviving runs (numbers in Table~\ref{tab:where}). For $\tau=3.3$, SIRS with $\eta=0.2$ has
 no surviving run on the only graph with a vertex in the class $[64,128)$.
 (b)~Bottom: share curve $S(x)$ of the total infected time held by the fraction
-$x$ of vertices of largest degree; dotted: $S(x)=x$; the legend gives $G$. The
+$x$ of vertices of largest degree; dotted: $S(x)=x$, no preference for hubs;
+$G$ is given in Table~\ref{tab:where}. The
 bend at $x\approx0.35$ ($\tau=2.5$) and $x\approx0.20$ ($\tau=3.3$) separates
 the vertices of degree at least $4$ from those of degree $3$. Same runs in
 both panels; $n=10^4$.}
@@ -794,7 +819,8 @@ therefore lies between the two pictures above. The hubs are almost always
 active, as expected for vertices of a core, but most of the infection is found
 elsewhere.
 
-The concentration on hubs is weak in every case, and weaker for $\tau=3.3$. For
+The concentration on hubs is weak in every case, and weaker for $\tau=3.3$
+(Table~\ref{tab:where}). For
 $\tau=2.5$, $G=0.195$ for SIS against $0.174$ for SIRS with both values of
 $\eta$; for $\tau=3.3$, $G=0.105$ against $0.090$ and $0.091$, with standard
 errors of at most $0.004$. SIS is thus slightly more concentrated on the hubs
@@ -969,7 +995,8 @@ the hubs lose their share of the infection only near $\mu=1$ (Experiment~4).
   \item \emph{Erased graph.} We simulate the erased configuration model, while the
     theorems are for the multigraph. Erasure removes some edges between hubs, which
     is exactly where the two differ most.
-  \item \emph{Model choices.} SIS is simulated as SIRS with $\eta=10^6$, and we
+  \item \emph{Model choices.} In Experiment~4 SIS is simulated as SIRS with
+    $\eta=10^6$, and we
     use only the product penalty and $\eta\in\{1,0.2\}$.
 \end{itemize}
 
