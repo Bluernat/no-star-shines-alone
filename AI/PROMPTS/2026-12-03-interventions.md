@@ -779,3 +779,14 @@ The report does contain proofs of Lemma 4.2 (first-moment bound) and Lemma 5.2 (
   - `localisation_sis_vs_sirs.py plot` redraws Ian's figures from the CSVs (under 1% of pixels differ, from font rendering).
   - Ian's λ²d_max values of 21 and 119 are confirmed in `results/item3_sis/network_vs_star.csv` (20.54 → 53%, 118.65 → 100%).
   - Both reports compile with no warnings, now 16 pages.
+
+## 2026-12-15 (cont.) — Proof of Lemma 4.2 removed
+
+- **Prompt (Bernat):** "we can remove proof of lemma 4.2, we didn't proove it, and it's useless to have. black box it."
+- **AI contribution:**
+  - removed the proof and the comment about a missing reference;
+  - added after the lemma: "We use this standard bound without proof";
+  - roadmap now reads "including two simple facts we use later, Lemmas 4.2 and 5.2";
+  - the AI statement now mentions only the proof of Lemma 5.2;
+  - AI_USE_SUMMARY.md and PROOF_STATUS.md updated to match.
+- **Check:** both reports compile with no warnings (16 pages).

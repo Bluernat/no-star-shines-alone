@@ -11,7 +11,7 @@ ourselves have no record, so the records make the AI's share look larger than it
   scripts and notebooks of Part 3(b) and of Experiments 3–4, from our designs. The first
   simulators and the graph generators are ours.
 - **Theory:** checked our heuristics step by step and helped write their final version;
-  wrote out the two short standard proofs (Lemmas 4.2 and 5.2).
+  wrote out the short proof of Lemma 5.2. Lemma 4.2 is a standard bound that the report states without proof.
 - **Sources:** checked theorem numbers and hypotheses against the papers, and found two
   more papers (SRC-008, SRC-009).
 - **Report:** drafted sections from our notes and results, and edited at our request. We

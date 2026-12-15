@@ -111,7 +111,7 @@ processes go from long to short survival close to $\mu=1/2$.
 Section~\ref{sec:model} defines the SIRS process, the configuration model and
 the degree penalty. Sections~\ref{sec:star} to~\ref{sec:penalised} review the
 theory, from the single star to the two survival mechanisms and the penalised
-process, and give the arguments for Lemmas~\ref{lem:bounded}
+process, including two simple facts we use later, Lemmas~\ref{lem:bounded}
 and~\ref{lem:sirs-sis}. Section~\ref{sec:results} describes the simulations and
 presents the four experiments, and Section~\ref{sec:discussion} discusses their
 implications and limitations.
@@ -505,7 +505,6 @@ $\exp(\Theta(n))$.
 \paragraph{Bounded degrees.} Every mechanism above relies on vertices of
 unbounded degree. Without them, both processes die out quickly at small
 $\lambda$.
-% Standard first-moment argument; a verified reference is still to be added.
 
 \begin{lemma}\label{lem:bounded}
 Let $G$ be a graph with $n$ vertices and maximum degree at most $D$. Consider the
@@ -518,25 +517,7 @@ edge rates $\lambda_{uv}\le\lambda$, where $\lambda D<1$. Then, for all $t\ge0$,
 \]
 \end{lemma}
 
-\begin{proof}
-Let $N_t$ be the number of infected vertices and $c=1-\lambda D>0$. When $k$
-vertices are infected, $N_t$ decreases by one at rate $k$, through recoveries.
-It increases by one only through an infection along an edge from an infected
-vertex; there are at most $Dk$ such edges, each with rate at most $\lambda$, so
-$N_t$ increases at rate at most $\lambda Dk$. The state space is finite, so by
-Kolmogorov's forward equation $\frac{d}{dt}\E[N_t]$ is the expected rate of
-increase minus the expected rate of decrease, which is at most
-$-c\,\E[N_t]$. Hence $\E[N_t]\le\E[N_0]e^{-ct}\le ne^{-ct}$, and by Markov's
-inequality $\Prob(\Text>t)=\Prob(N_t\ge1)\le\E[N_t]\le ne^{-ct}$. With
-$t_0=(\log n)/c$,
-\[
-  \E[\Text]=\int_0^\infty\Prob(\Text>t)\,dt
-  \le t_0+\int_{t_0}^\infty ne^{-ct}\,dt=\frac{\log n+1}{c}.
-  \qedhere
-\]
-\end{proof}
-
-The lemma applies to interventions. Removing a vertex removes it together with its edges, so the
+We use this standard bound without proof. It applies to interventions. Removing a vertex removes it together with its edges, so the
 degrees of the remaining vertices can only decrease. Remove the fraction $q$ of
 vertices of largest degree, and let $m$ be the smallest integer with
 $(m-2)^{-(\tau-1)}<q$. By the law of large numbers, with high probability fewer
@@ -1014,7 +995,7 @@ coreness of a vertex~\cite{kitsak2010}.
 We used Claude Code (Anthropic, Claude Opus and Sonnet models) throughout the
 project. It helped us write and speed up the simulation code from our own
 designs, checked our heuristic arguments and the statements we cite against the
-papers, wrote out the proofs of Lemmas~\ref{lem:bounded} and~\ref{lem:sirs-sis},
+papers, wrote out the proof of Lemma~\ref{lem:sirs-sis},
 and drafted and edited parts of the text from our notes and results. We tested
 the simulators against exact mean extinction times on small graphs, checked the
 cited theorems in the original papers, and went through the text ourselves. The
