@@ -821,3 +821,15 @@ The report does contain proofs of Lemma 4.2 (first-moment bound) and Lemma 5.2 (
   - Git branch names (`Dada`, `origin/Dada`) are kept, since they are the real names of the branches.
   - "Davide Lauro (Dada)" becomes "Davide Lauro".
   - README: ", together with the full Git history" is removed.
+
+## 2026-12-15 (cont.) — Section 6 shortened
+
+- **Prompt (Bernat):** "now simultions there is tooooooo many words, is tooo long, too much filling. reduce it … from 7 page simulations to 5 max. … don't just remove most of it, don't just not explain … if there is info somewhere else, do not repeat it, if there is redundancy, remove".
+- **AI contribution:** Section 6 rewritten more briefly. It went from about 6.3 to 4.3 pages, the source from 2575 to 1894 words, and the report from 16 to 15 pages.
+  - Every number, table and figure is kept.
+  - Cut text that repeats Sections 3–5 or Table 3.
+  - Cut caveats that are already in the Limitations list: survival at T = 100 mixing with early extinction, a trend rather than a limit, the cap not proving exponential growth, and results at one size.
+  - Removed the sentence on μ > 1 and the remark comparing μ = 0 with Experiment 2.
+  - Shortened the Figure 3 caption.
+  - Slightly reduced the widths of Figures 2, 3, 4 and 6.
+- **Check:** both reports compile with no warnings (15 pages), and pages 9–13 were checked by eye. The old version is kept outside the repository.

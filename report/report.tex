@@ -636,28 +636,25 @@ $\mu=0$, so the whole range $0<\mu<1/2$ is open.}
 % =====================================================================
 \section{Simulations}\label{sec:results}
 
-We test the picture of Sections~\ref{sec:star}--\ref{sec:penalised} with four
-experiments. Experiments~1--3 (Sections~\ref{sec:exp-star}--\ref{sec:exp-removal})
-test the claim of Section~\ref{sec:network} that SIRS survives on the network
-because of many hubs together and not because of a single one, and
-Experiment~4 (Section~\ref{sec:exp-penalised}) adds the degree penalty.
+We test Sections~\ref{sec:star}--\ref{sec:penalised} with four experiments.
+Experiments~1--3 ask whether SIRS survives on the network because many hubs act
+together rather than because of a single one, and Experiment~4 adds the degree
+penalty.
 
 All runs are exact simulations of the Markov chain of
 Definition~\ref{def:sirs}, with the Gillespie
 algorithm~\cite{gillespie1976,gillespie1977} in the form of Cota and
 Ferreira~\cite{cota2017}, on networks drawn as in Definition~\ref{def:network}.
-Infection attempts are made at the largest edge rate and accepted with the
-ratio of the rate of the edge to this maximum, which gives exactly the rates of
-Definition~\ref{def:sirs}~\cite[Section~2.6]{norris1997}. SIS is simulated
-directly, without a recovered state, in Experiments~1 and~2, and as SIRS with
-$\eta=10^6$ in Experiment~4. Runs still alive at the horizon $T$ are censored, so we
-report the fraction of runs alive at $T$, with binomial error bars, and medians
-and quartiles of $\Text$ rather than means. To compare processes at the same
-distance from their own transition we use the effective threshold
-$\lambda_{50}$, the rate at which half of the runs are alive at $T$, obtained
-from a logistic fit. Table~\ref{tab:parameters} lists the parameters. The code,
-with its seeds, and checks of the simulator against exact mean extinction times
-on small graphs are available at \url{\repourl}.
+Infection attempts are made at the largest edge rate and accepted with
+probability equal to the rate of the edge divided by this maximum, which gives
+the rates of Definition~\ref{def:sirs}~\cite[Section~2.6]{norris1997}. SIS is
+simulated directly in Experiments~1 and~2, and as SIRS with $\eta=10^6$ in
+Experiment~4. Runs still alive at the horizon $T$ are censored, so we report the
+fraction of runs alive at $T$ and medians and quartiles of $\Text$, not means.
+The effective threshold $\lambda_{50}$ is the rate at which half of the runs
+are alive at $T$, from a logistic fit. Table~\ref{tab:parameters} lists the
+parameters. The code, with its seeds and checks of the simulator against exact
+mean extinction times on small graphs, is at \url{\repourl}.
 
 \begin{table}[t]
 \centering
@@ -683,63 +680,48 @@ alive at $T$ in $90\%$ of the runs.}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.68\textwidth]{network_vs_star.png}
+\includegraphics[width=0.62\textwidth]{network_vs_star.png}
 \caption{Under SIRS the network survives much longer than the star of its
-largest hub, while under SIS the star survives about as long as the network. Fraction of runs alive at
-time $t$ for the network started at its largest hub (solid) and for the isolated
-star with $K=d_{\max}$ (dashed), one line per graph; $n=10^4$.}
+largest hub, while under SIS the star survives about as long as the network.
+Fraction of runs alive at time $t$ for the network started at its largest hub
+(solid) and the isolated star with $K=d_{\max}$ (dashed), one line per graph;
+$n=10^4$.}
 \label{fig:star}
 \end{figure}
 
 \subsection{Star and network}\label{sec:exp-star}
 
-Section~\ref{sec:star} shows that the star of the largest hub keeps SIS alive
-for a time exponential in its degree, but SIRS only for a time polynomial in it,
-while Section~\ref{sec:network} shows that on the whole network both processes
-survive exponentially long, or nearly so.
-To test this we start the infection at the largest hub of each of five networks
-with $n=10^4$, and run, with the same $\lambda$ and $\eta=1$, the isolated star
-formed by that hub and its $d_{\max}$ neighbours. We do this on both sides of
-$\tau=3$: at $\tau=2.5$ the network has a core, at $\tau=3.3$ it has none
-(rates in Table~\ref{tab:parameters}). Figure~\ref{fig:star} shows the fraction of runs still alive at
-time $t$, one line per graph.
+By Sections~\ref{sec:star} and~\ref{sec:network}, the star of the largest hub
+keeps SIS alive for a time exponential in its degree but SIRS only for a
+polynomial time, while on the network both survive long. We start the infection
+at the largest hub of five networks and compare with the isolated star of that
+hub and its $d_{\max}$ neighbours at the same $\lambda$, for $\tau=2.5$, where
+the network has a core, and $\tau=3.3$, where it has none.
 
-Under SIRS the star dies and the network does not. For $\tau=2.5$ the network
-is alive at $t=10^3$ in $98$--$100\%$ of the runs, while the star typically dies
-after $20$--$50$ time units. Only on the graph with the longest-lived star do a
-few runs (about $2\%$) last until $t=10^3$. For $\tau=3.3$ the network is alive
-in $87$--$97\%$ of the runs, and the star dies even sooner, mostly within
-$10$--$50$ time units. Under SIS the star behaves like the network. For
-$\tau=2.5$ it is still alive at $t=10^3$ in at least $91\%$ of the runs, and for
-$\tau=3.3$ in $53$--$100\%$. The lower values come from the smaller hubs. The
-SIS star survives for a time exponential in $\lambda^2d_{\max}$, and for
-$\tau=3.3$ its survival rises with $\lambda^2d_{\max}$, from $53\%$ at
-$\lambda^2d_{\max}\approx21$ to $100\%$ at $\lambda^2d_{\max}\approx119$. So
-the largest hub alone keeps SIS going for the
-whole horizon, but not SIRS, on both sides of $\tau=3$. Since the runs are cut
-at $t=10^3$, a network curve that stays up shows long survival, not exponential
-survival.
+Under SIRS the star dies and the network does not (Figure~\ref{fig:star}). For
+$\tau=2.5$ the network is alive at $t=10^3$ in $98$--$100\%$ of the runs, while
+the star typically dies within $20$--$50$ time units. For $\tau=3.3$ the network
+is alive in $87$--$97\%$ of the runs and the star dies even sooner. Under SIS
+the star behaves like the network, alive at $t=10^3$ in at least $91\%$ of the
+runs for $\tau=2.5$ and in $53$--$100\%$ for $\tau=3.3$. For $\tau=3.3$ this
+fraction rises with $\lambda^2d_{\max}$, from $53\%$ at $\lambda^2d_{\max}\approx21$
+to $100\%$ at $\lambda^2d_{\max}\approx119$, as expected from a survival time
+exponential in $\lambda^2d_{\max}$. Since the runs stop at $t=10^3$, the network
+curves show long survival, not exponential survival.
 
 \subsection{Distribution of the infection}\label{sec:exp-where}
 
-If a few hubs carried the epidemic, the infected time would be concentrated
-on them. If instead a core of moderate degrees carries it
-(Section~\ref{sec:network}), the infected time is spread over a positive
-fraction of the vertices, and we call the infection \emph{delocalised}. To see
-which is the case, we run SIS and SIRS with
-$\eta\in\{1,0.2\}$ without penalty, for $\tau\in\{2.5,3.3\}$, each at its own
-rate $\lambda^*$ just above its fitted threshold, so that roughly half of the
-runs survive (values in Table~\ref{tab:where}). We use five graphs with
-$n=10^4$ and $20$ runs per graph, each started from five random infected
-vertices, and for every run still alive at $T=10^3$ record the fraction of time
-$\rho_v$ in $[0,T]$ that each vertex is infected. We summarise it in
-two ways. The first is $\rho(d)$, the mean of $\rho_v$ over the degree class
-$[2^j,2^{j+1})$ containing $d$, divided by its largest possible value: $1$ for
-SIS, and $\eta/(1+\eta)$ for SIRS, the fraction of time infected of a vertex
-that is reinfected as soon as it becomes susceptible. The second is the share
-curve $S(x)$, the share of the total infected time held by the fraction $x$ of
-vertices of largest degree, which equals $x$ when the hubs are not preferred,
-with the concentration index
+If a few hubs carried the epidemic, the infected time would sit on them. If a
+core carries it (Section~\ref{sec:network}), it is spread over a positive
+fraction of the vertices. We run SIS and SIRS with $\eta\in\{1,0.2\}$ for
+$\tau\in\{2.5,3.3\}$, each at a rate $\lambda^*$ just above its fitted
+threshold, where about half of the runs survive (Table~\ref{tab:where}). For
+every run alive at $T=10^3$ we record the fraction of time $\rho_v$ that each
+vertex is infected. We summarise it by $\rho(d)$, the mean of $\rho_v$ over the
+degree class $[2^j,2^{j+1})$ containing $d$, divided by its largest possible
+value ($1$ for SIS, $\eta/(1+\eta)$ for SIRS), and by the share curve $S(x)$ of
+the total infected time held by the fraction $x$ of vertices of largest degree,
+with concentration index
 \[
   G=2\int_0^1\bigl(S(x)-x\bigr)\,dx,
 \]
@@ -770,67 +752,50 @@ the runs of Figure~\ref{fig:where}; $n=10^4$.}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.8\textwidth]{Localisation1.png}\\[0.5em]
-\includegraphics[width=0.8\textwidth]{Localisation2.png}
+\includegraphics[width=0.72\textwidth]{Localisation1.png}\\[0.3em]
+\includegraphics[width=0.72\textwidth]{Localisation2.png}
 \caption{The hubs are infected almost all the time, but the infected time is
-spread over the whole network. (a)~Top: fraction of time infected $\rho(d)$,
-normalised by its maximum, against the degree; mean and standard error over the
-surviving runs (numbers in Table~\ref{tab:where}). For $\tau=3.3$, SIRS with $\eta=0.2$ has
+spread over the whole network. (a)~Top: $\rho(d)$ against the degree, mean and
+standard error over the surviving runs. For $\tau=3.3$, SIRS with $\eta=0.2$ has
 no surviving run on the only graph with a vertex in the class $[64,128)$.
-(b)~Bottom: share curve $S(x)$ of the total infected time held by the fraction
-$x$ of vertices of largest degree; dotted: $S(x)=x$, no preference for hubs;
-$G$ is given in Table~\ref{tab:where}. The
-bend at $x\approx0.35$ ($\tau=2.5$) and $x\approx0.20$ ($\tau=3.3$) separates
-the vertices of degree at least $4$ from those of degree $3$. Same runs in
-both panels; $n=10^4$.}
+(b)~Bottom: share curve $S(x)$; dotted: $S(x)=x$. The bend at $x\approx0.35$
+($\tau=2.5$) and $x\approx0.20$ ($\tau=3.3$) separates the vertices of degree at
+least $4$ from those of degree $3$; $n=10^4$.}
 \label{fig:where}
 \end{figure}
 
-The hubs are infected for almost the largest possible fraction of time, but
-they hold only a small part of the total infected time. In all three processes $\rho(d)$ grows with the degree, from
-about $0.1$ for the lowest degrees to above $0.9$ in the largest degree class,
-and the three curves are close (Figure~\ref{fig:where}a). For $\tau=2.5$ and
-SIRS with $\eta=1$, the largest hub of each graph is infected for a fraction
-$0.47$--$0.495$ of the time, against the maximum $0.5$, but holds only $0.065\%$
-of the total infected time. The $1\%$ of vertices of largest degree hold
-$4$--$5\%$ of it, and the top $10\%$ about $22\%$
-(Figure~\ref{fig:where}b). Most of the infected time is spent on vertices of
-low degree, because they form the large majority of the vertices. The result
-therefore lies between the two pictures above. The hubs are almost always
-active, as expected for vertices of a core, but most of the infection is found
-elsewhere.
+The hubs are infected almost all the time but hold little of the total infected
+time (Figure~\ref{fig:where}). In all processes $\rho(d)$ rises from about $0.1$
+at the lowest degrees to above $0.9$ in the largest class. For $\tau=2.5$ and
+SIRS with $\eta=1$ the largest hub is infected for a fraction $0.47$--$0.495$ of
+the time, against the maximum $0.5$, but holds only $0.065\%$ of the infected
+time, while the top $1\%$ of vertices hold $4$--$5\%$ and the top $10\%$ about
+$22\%$. Most of the infected time is on vertices of low degree, which are the
+large majority. The hubs are thus almost always active, as in a core, but most
+of the infection is elsewhere.
 
-The concentration on hubs is weak in every case, and weaker for $\tau=3.3$
-(Table~\ref{tab:where}). For
-$\tau=2.5$, $G=0.195$ for SIS against $0.174$ for SIRS with both values of
-$\eta$; for $\tau=3.3$, $G=0.105$ against $0.090$ and $0.091$, with standard
-errors of at most $0.004$. SIS is thus slightly more concentrated on the hubs
-than SIRS, and $\eta$ makes no difference. At a larger rate, the same multiple
-of each process's fitted threshold ($2.4$ times for $\tau=2.5$ and $1.3$ times
-for $\tau=3.3$), the concentration is lower and the difference disappears:
-$G=0.112$ for both processes when $\tau=2.5$, and $0.070$ against $0.069$ when
-$\tau=3.3$. These results hold at one size, $n=10^4$, and pool the surviving
-runs of five graphs. Since survival depends on the graph, part of the
-difference between SIS and SIRS may come from which graphs survive.
+The concentration on hubs is weak in every case and weaker for $\tau=3.3$
+(Table~\ref{tab:where}). SIS is slightly more concentrated than SIRS, and $\eta$
+makes no difference. At a larger rate, the same multiple of each process's
+threshold ($2.4$ for $\tau=2.5$, $1.3$ for $\tau=3.3$), the difference
+disappears, with $G=0.112$ for both processes at $\tau=2.5$ and $0.070$ against
+$0.069$ at $\tau=3.3$. Since survival depends on the graph, part of the
+difference may come from which graphs survive.
 
 \subsection{Targeted and random removal}\label{sec:exp-removal}
 
-If the hubs act together, as in the core, removing a small fraction of them
-should stop SIRS, while removing as many random vertices should not. Removing a vertex, as in vaccination, means
-that it is never infected and that its edges never transmit. Removing a fixed fraction $q$ of the hubs bounds the remaining degrees
-by a constant and so creates a threshold (Lemma~\ref{lem:bounded}): at fixed
-$\lambda$ and $q$, survival after removing hubs should not recover as $n$
-grows. We test this for SIRS with $\eta=1$ and $\tau=2.5$, at
-$n\in\{2500,10^4,4\cdot10^4\}$ and $q$ from $0.04\%$ to $10\%$, comparing the
-$qn$ vertices of largest degree with $qn$ random vertices. A run starts from
-five random infected vertices among those not removed and survives if it is
-still infected at $T=100$. The rate $\lambda=0.394$ is the same for all $n$,
-chosen so that the intact network with $n=10^4$ survives in about $90\%$ of the
-runs.
+If the hubs act together, removing a small fraction $q$ of them should stop
+SIRS, while removing as many random vertices should not. A removed vertex is
+never infected. Removing the $qn$ hubs bounds the remaining degrees, so by
+Lemma~\ref{lem:bounded} survival at fixed $\lambda$ and $q$ should not recover
+as $n$ grows. We compare the two strategies for SIRS with $\eta=1$ at
+$n\in\{2500,10^4,4\cdot10^4\}$ and $q$ from $0.04\%$ to $10\%$, at
+$\lambda=0.394$, where the intact network with $n=10^4$ is alive at $T=100$ in
+about $90\%$ of the runs.
 
 \begin{figure}[htb]
 \centering
-\includegraphics[width=0.84\textwidth]{fig_removal_sirs.png}
+\includegraphics[width=0.78\textwidth]{fig_removal_sirs.png}
 \caption{Removing a small fraction of the hubs stops SIRS at every size, while
 removing random vertices has little effect. Survival probability at $T=100$
 ($\tau=2.5$, $\eta=1$) against the fraction of removed vertices: hubs (red) and
@@ -839,49 +804,37 @@ bars are two binomial standard errors.}
 \label{fig:removal}
 \end{figure}
 
-Removing hubs has a clear effect already at small fractions, and the effect
-does not weaken as $n$ grows (Figure~\ref{fig:removal}). The intact network survives in about
-$88\%$ of the runs at all three sizes. After removing hubs, survival falls to
-about $0.7$ at $q=0.4\%$, to $0.43$--$0.49$ at $1\%$, to $0.02$--$0.03$ at
-$2\%$, and to $0$ from $4\%$ on. After removing random vertices it stays between
-$0.85$ and $0.90$ up to $4\%$, and above $0.8$ even at $10\%$. The curves for
-the three sizes coincide within the error bars. This is expected, since after
-the removal the remaining graph is again close to a configuration model, whose
-degree law depends on $q$ but not on $n$.
+Removing hubs has a clear effect already at small $q$, and the effect does not
+weaken as $n$ grows (Figure~\ref{fig:removal}). The intact network survives in
+about $88\%$ of the runs at all three sizes. After removing hubs, survival falls
+to about $0.7$ at $q=0.4\%$, $0.43$--$0.49$ at $1\%$, $0.02$--$0.03$ at $2\%$,
+and $0$ from $4\%$ on. After removing random vertices it stays between $0.85$
+and $0.90$ up to $4\%$, and above $0.8$ at $10\%$. The three sizes agree within
+the error bars, as expected, since the remaining graph is again close to a
+configuration model whose degree law depends on $q$ but not on $n$.
 
-Part of the gap between the strategies comes from the number of contacts
-removed. A half-edge belongs to one of the removed hubs with probability
-$h=\E[D;D>D_q]/\E[D]$, where $D_q$ is the degree cut-off. For $q=1\%$ and
-$\tau=2.5$ this gives $h\approx0.14$, so a fraction $2h-h^2\approx26\%$ of the
-edges is removed, against $2q-q^2\approx2\%$ for random vertices, in agreement
-with the $24$--$27\%$ measured on our graphs. The threshold of
-Lemma~\ref{lem:bounded} is far from sharp. At $q=4\%$ it only covers
-$\lambda<1/10$, while the epidemic already dies at $\lambda=0.394$. Finally,
-survival at $T=100$ from five infected vertices mixes early extinction with a
-lack of persistence, and three sizes up to
-$4\cdot10^4$ show a trend rather than a limit.
+Part of the gap comes from the number of edges removed. A half-edge belongs to a
+removed hub with probability $h=\E[D;D>D_q]/\E[D]$, where $D_q$ is the degree
+cut-off. For $q=1\%$ this gives $h\approx0.14$, so $2h-h^2\approx26\%$ of the
+edges are removed ($24$--$27\%$ on our graphs), against $2q-q^2\approx2\%$ for
+random vertices. The bound of Lemma~\ref{lem:bounded} is far from sharp. At
+$q=4\%$ it covers only $\lambda<1/10$, while the epidemic already dies at
+$\lambda=0.394$.
 
 \subsection{Degree penalty}\label{sec:exp-penalised}
 
 By Table~\ref{tab:penalised}, at $\lambda<1$ the extinction time of SIS should
-explode with $n$ for $\mu<1/2$ and grow at most polynomially for $\mu\ge1/2$. For
-SIRS the open range is $(3-\tau)/2\le\mu<1/2$, that is $[0.25,0.5)$ at
-$\tau=2.5$. The penalty should also move the infection away from the hubs. A
-vertex of degree $d$ is infected at total rate of order $\lambda d^{1-\mu}$, so
-the infection should concentrate on hubs for $\mu<1$, spread evenly at
-$\mu\approx1$, and sit more on low-degree vertices for $\mu>1$ (heuristic).
+explode with $n$ for $\mu<1/2$ and grow at most polynomially for $\mu\ge1/2$,
+while for SIRS the range $[0.25,0.5)$ is open at $\tau=2.5$. A vertex of degree
+$d$ is infected at total rate of order $\lambda d^{1-\mu}$, so heuristically
+the infection should sit on the hubs for $\mu<1$ and spread evenly near $\mu=1$.
 
-We measure the median extinction time against $n$ for SIS and SIRS with
-$\mu\in\{0.35,0.4,0.5,\allowbreak0.6,0.65\}$ at $\lambda=0.9$, just below $1$, so that
-Theorem~\ref{thm:pen-sis}(b) applies for $\mu\ge1/2$. Here $n$ runs from $100$
-to $51200$, with $200$ runs per point, each on a new graph, all vertices
-infected at time $0$, and a cap $T=30000$. Exponential growth shows as a curve
-that reaches the cap within a few doublings of $n$, fast extinction as a
-slowly rising curve. We repeat this for $\lambda$ from $0.3$ to $4$. Finally,
-we compute the share curve $S(x)$ for $\mu$ from $0$ to $2$ at
-$\lambda=1.5\,\lambda_{50}(\mu)$, so that every curve sits at the same relative
-distance above its own threshold. The case $\mu=0$ is the unpenalised process of Experiment~2, here at a
-larger rate and with all vertices infected at the start.
+We measure the median extinction time against $n$ at $\lambda=0.9$, so that
+Theorem~\ref{thm:pen-sis}(b) applies for $\mu\ge1/2$, and repeat this for
+$\lambda$ from $0.3$ to $4$. Exponential growth shows as a curve that reaches
+the cap within a few doublings of $n$. We also compute $S(x)$ for $\mu$ from $0$
+to $2$ at $\lambda=1.5\,\lambda_{50}(\mu)$, the same relative distance above
+each threshold.
 
 \begin{figure}[htb]
 \centering
@@ -889,37 +842,29 @@ larger rate and with all vertices infected at the start.
 \includegraphics[width=0.50\textwidth]{fig_penalised_times_SIRS.png}
 \caption{Both processes change from rapidly growing to slowly growing extinction
 times between $\mu=0.4$ and $\mu=0.5$, and SIRS needs larger $n$ than SIS before
-its extinction time grows rapidly. Median
-extinction time against $n$ for penalised SIS (left) and SIRS (right) at
-$\lambda=0.9$, $\tau=2.5$; bands are quartiles, open circles mark a median at
-the cap.}
+its extinction time grows rapidly. Median extinction time against $n$ for
+penalised SIS (left) and SIRS (right) at $\lambda=0.9$, $\tau=2.5$; bands are
+quartiles, open circles mark a median at the cap.}
 \label{fig:pen-times}
 \end{figure}
 
 For SIS the change lies between $\mu=0.4$ and $\mu=0.5$, as
 Theorem~\ref{thm:pen-sis} predicts (Figure~\ref{fig:pen-times}). At $\mu=0.35$
-and $0.4$ the median reaches the cap at $n=800$ and $n=6400$, while for
-$\mu\ge0.5$ it rises only from about $11$ to $32$ (at $\mu=0.5$) over a
-$500$-fold increase of $n$, far below the polynomial bound. SIRS, for which
-nothing is proved, behaves similarly. For $\mu\ge0.5$ its median also grows
-slowly (from $7$ to $24$ at $\mu=0.5$). At
-$\mu=0.35$ it reaches the cap at $n=6400$, and at $\mu=0.4$ it grows faster and
-faster, from $9$ to $394$, without reaching the cap by $n=51200$. So in the
-range $[0.25,0.5)$, where the core argument fails (Section~\ref{sec:penalised}),
-SIRS still survives for a long time at these sizes, although it needs larger
-$n$ than SIS, which is consistent with Lemma~\ref{lem:sirs-sis}.
-
-At larger $\lambda$ the change moves above $\mu=1/2$, in line with a critical
-value $\lambda_c(\mu)\ge1$. At $\lambda=1.5$ the curve for $\mu=0.5$ reaches the
-cap for both processes, and at $\lambda=3$ the curve for $\mu=0.6$ does.
-Reaching the cap within a few doublings is consistent with exponential growth
-but does not prove it, and the SIRS curve for $\mu=0.4$ could still level off at
-larger $n$. With a finite horizon, even a polynomially long survival can exceed
-the cap at moderate $n$.
+and $0.4$ the median reaches the cap at $n=800$ and $n=6400$, while at
+$\mu=0.5$ it rises only from about $11$ to $32$ over a $500$-fold increase of
+$n$. SIRS, for which nothing is proved, behaves similarly but needs larger $n$,
+which is consistent with Lemma~\ref{lem:sirs-sis}. At $\mu=0.5$ its median rises
+from $7$ to $24$, at $\mu=0.35$ it reaches the cap at $n=6400$, and at $\mu=0.4$
+it grows faster and faster, from $9$ to $394$, without reaching the cap by
+$n=51200$. So in the range where the core argument fails, SIRS still survives
+long at these sizes. At larger $\lambda$ the change moves above $\mu=1/2$, in
+line with a critical value $\lambda_c(\mu)\ge1$. At $\lambda=1.5$ the curve for
+$\mu=0.5$ reaches the cap for both processes, and at $\lambda=3$ the curve for
+$\mu=0.6$ does.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=1.0\textwidth]{fig_infection_share.png}
+\includegraphics[width=0.9\textwidth]{fig_infection_share.png}
 \caption{As the penalty grows, the infection moves away from the hubs, and is
 spread evenly near $\mu=1$. Share curve $S(x)$ for penalised SIS (left) and
 SIRS (right), $\tau=2.5$, $n=10^4$, $\lambda=1.5\,\lambda_{50}(\mu)$; the
@@ -927,16 +872,13 @@ diagonal is $S(x)=x$.}
 \label{fig:pen-share}
 \end{figure}
 
-The hubs lose their role in keeping the epidemic alive before they lose their
-share of it (Figure~\ref{fig:pen-share}). A curve above the diagonal means that
-the hubs carry more than their share of the infected time. As $\mu$ grows the
-curves fall towards the diagonal, and they cross it between $\mu=0.75$ and
-$\mu=1$ for SIS and close to $\mu=1$ for SIRS, as the rate $\lambda d^{1-\mu}$
-suggests. At $\mu=0.5$, where survival changes from exponential to polynomial,
-the $10\%$ of vertices of largest degree still carry about $15\%$ of the
-infected time. The two values of $\mu$ therefore play different roles. The
-value $\mu=1/2$ determines whether the hubs sustain the epidemic, while
-$\mu\approx1$ determines where the infection is located.
+The hubs stop sustaining the epidemic before they lose their share of it
+(Figure~\ref{fig:pen-share}). As $\mu$ grows the share curves fall towards the
+diagonal, and they cross it between $\mu=0.75$ and $\mu=1$ for SIS and near
+$\mu=1$ for SIRS, as the rate $\lambda d^{1-\mu}$ suggests. At $\mu=0.5$ the
+$10\%$ of vertices of largest degree still hold about $15\%$ of the infected
+time. So $\mu=1/2$ decides whether the hubs sustain the epidemic, and
+$\mu\approx1$ decides where the infection sits.
 
 % =====================================================================
 \section{Discussion and conclusion}\label{sec:discussion}
