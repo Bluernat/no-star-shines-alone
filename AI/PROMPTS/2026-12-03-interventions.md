@@ -749,3 +749,11 @@ The report does contain proofs of Lemma 4.2 (first-moment bound) and Lemma 5.2 (
   - Table 1, τ > 3: SIRS reads "at least exp(n^{1−δ})" and penalised SIRS reads "partly open" (Lemma 5.2).
 - **Rejected:** Dada's replacement of the Mountford et al. sentence by "SIS survives exponentially long for every τ > 2 [Bhamidi–Nam–Nguyen–Sly 2021]". The AI read arXiv:1902.03263. Its long-survival result (Thm 4) assumes E[D²] < ∞, so it covers power laws only for τ > 3. The verified Mountford sentence was kept, and the Bhamidi entry was not added.
 - **Check:** both reports compile to 15 pages with no warnings, and Table 1 fits the page (checked on the rendered page).
+
+## 2026-12-15 (cont.) — Mock review and AI statement
+
+- **Prompt (Bernat):** "Now pretend you are the teacher, what would be flagged, like red code, even from the git, the report, the ai report, etc. Also, add 1 last paragraph to the report saying: AI statement, where is liek a 1 paragraph stating the use of ai. short, natural, no ai style, remember all I said"
+- **AI contribution:**
+  - a list of points a grader could flag in the repository, the report and the AI records (given in the chat, not saved);
+  - an unnumbered "AI statement" section before the references, drafted by the AI from the records.
+- **Check:** both reports compile to 15 pages with no warnings. The statement says that we checked the cited theorems in the papers. For SRC-008 and SRC-009 this is only true once one of us has checked them.
