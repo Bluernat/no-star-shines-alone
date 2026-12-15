@@ -711,3 +711,13 @@ The report does contain proofs of Lemma 4.2 (first-moment bound) and Lemma 5.2 (
   explanation of why p > 0 and merging the growth argument into the first paragraph. Cited
   results and their locations unchanged. Created the GitHub repository and pushed `main`.
 - **Checks:** both reports compile (15 pages, no warnings) with identical text.
+
+## 2026-12-15 (cont.) — τ > 3 in the penalised table
+
+- **Student prompt (Bernat, paraphrased):** why does the penalised table cover only
+  τ ∈ (2,3), what happens for τ > 3, and for SIS; add a short phrase to the caption.
+- **AI contribution:** checked Bartha–Komjáthy–Valesin (SRC-005.pdf): Thms 2.2–2.3 for the
+  product penalty need only tails heavier than stretched-exponential, so they hold for every
+  τ > 2. Added one sentence to the caption of Table 2 (LOCAL EDIT): for τ > 3 the SIS row is
+  unchanged, and SIRS has no core even at μ = 0, so 0 < μ < 1/2 is open.
+- **Checks:** both reports compile (15 pages, no warnings), identical text.
